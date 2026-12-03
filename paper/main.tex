@@ -153,9 +153,9 @@ with a small secret, modulus switching maps the instance to a small-modulus one 
 width $\sigma\gtrsim\sqrt n$ (as in Regev's original parameters) keep $D$ bounded, which puts such parameters outside the theorem of~\cite{GHH26}, and
 block modulus switching. Under our cost model the cheapest such LP/Frodo-style KEM costs $\lhXOne/\lhXThree/\lhXFive\times$ FrodoKEM (level 1:
 $n=\lhNOne$, $q=2^{\lhLogqOne}$, $\sigma\approx\lhSigmaOne$; \texttt{lwe\_hedge.py}). Against~\cite{GHH26} specifically, that is a far cheaper hedge than
-GACD, and a referee may fairly ask what class of attack would break every LWE parameterisation yet stop at GACD. Our answer is the third tier above:
-attacks on LWE's high-dimensional secret, which large-$\sigma$ LWE keeps and GACD lacks, together with a different distribution and a separate
-cryptanalytic history. It is a narrower claim than ``not LWE'', but a defensible one, and it is what the premium over large-$\sigma$ LWE is for.
+GACD, which raises the question of what class of attack would break every LWE parameterisation yet stop at GACD. The answer is the third tier
+above: attacks on LWE's high-dimensional secret, which large-$\sigma$ LWE keeps and GACD lacks. This is a narrower claim than ``not LWE'', and it is what
+the premium over large-$\sigma$ LWE pays for.
 
 \paragraph{Related work.} Public-key encryption from ACD goes back to DGHV~\cite{DGHV10}. Coron et al.\ shrink its keys with quadratic forms in the public samples~\cite{CMNT11} and with seeded
 samples (``public key compression'')~\cite{CNT12}; scale-invariant variants~\cite{CLT14} and Cheon--Stehl\'e's additively homomorphic
