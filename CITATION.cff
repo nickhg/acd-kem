@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or the challenge instances, please cite the paper."
+title: "acd-kem: code, parameters, test vectors and challenges for 'Approximate Common Divisors and Learning with Errors: The Price of Integrality'"
+version: 0.3.1
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/nickhg/acd-kem"
+authors:
+  - family-names: Howgrave-Graham
+    given-names: Nick
+abstract: >-
+  Python and C implementations of a KEM based on small-noise general approximate common divisors (a DGHV-style
+  scheme with a public-constant message encoder), the lattice cost model and parameter searches, the rational-divisor
+  calibration against LWE, toy lattice experiments, and search-GACD challenge instances including a level-1 public key
+  of the scheme. Challenge files are in the release asset acd_challenges_v0.tar.gz; their seeds are committed to by
+  SHA3-256 hashes in each file's header.
+keywords:
+  - approximate common divisors
+  - learning with errors
+  - post-quantum cryptography
+  - key encapsulation
+  - lattice cryptanalysis
+preferred-citation:
+  type: article
+  title: "Approximate Common Divisors and Learning with Errors: The Price of Integrality"
+  authors:
+    - family-names: Howgrave-Graham
+      given-names: Nick
+  year: 2026
