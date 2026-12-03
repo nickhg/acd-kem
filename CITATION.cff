@@ -5,6 +5,7 @@ version: 0.3.1
 date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/nickhg/acd-kem"
+doi: 10.5281/zenodo.24787602
 authors:
   - family-names: Howgrave-Graham
     given-names: Nick
