@@ -132,7 +132,7 @@ def knee(level, cap):
 for lv, cap, tag in ((1, 20.0, "One"), (3, 50.0, "Three"), (5, 100.0, "Five")):
     ct, pk = knee(lv, cap); M(f"kneeCt{tag}", fmt(ct)); M(f"kneePk{tag}", f"{pk/1e6:.1f}")
 for lv, tag in ((1, "One"), (3, "Three"), (5, "Five")):
-    ct, pk = knee(lv, 2.0); M(f"floorCt{tag}", kb(ct))
+    ct, pk = knee(lv, 100.0); M(f"floorCt{tag}", kb(ct))   # the true ct floor (min over all pk caps), reached at kneePk
 if os.path.exists("results/ct_pareto.csv") and os.path.exists("results/rational_points.csv"):
     # Figure 1 (3 Dec, WC): the level-1 price ladder. Every number is read from results/ (no hand-typed values).
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -147,7 +147,7 @@ if os.path.exists("results/ct_pareto.csv") and os.path.exists("results/rational_
     ru, rcv = rp[("0", "unc")], rp[("0", "cov")]
     lh = next(re.search(r"pk=([\d,]+) ct=([\d,]+)", l) for l in open("results/lwe_hedge.txt") if l.startswith("L1 sigma=1*sqrt(n)"))
     lhp = (int(lh.group(1).replace(",", "")), int(lh.group(2).replace(",", "")))
-    floor_ct, floor_pk = knee(1, 2.0)
+    floor_ct, floor_pk = knee(1, 100.0)
     par = sorted((int(r["pk"]), int(r["ct"])) for r in rd("results/ct_pareto.csv") if r["level"] == "1" and r["xi"] == "0")
     front = []
     for pk, ct in par:                                         # keep the non-dominated points only
@@ -160,15 +160,15 @@ if os.path.exists("results/ct_pareto.csv") and os.path.exists("results/rational_
         ok = (yv >= Y0) & (yv <= Y1); ax.plot(xv[ok], yv[ok], ls="--", lw=0.8, color="0.65", zorder=1)
         xl = X0 * 1.08; ax.text(xl, c * FT - xl, f"{c}$\\times$ FrodoKEM" if c == 1 else f"{c}$\\times$", color="0.45", fontsize=9,
                                 ha="left", va="bottom", zorder=1)
-    ax.step([p[0] for p in front] + [X1], [p[1] for p in front] + [front[-1][1]], where="post", color=G, lw=1.2, zorder=2)
-    ax.hlines(floor_ct, floor_pk, X1, colors=G, linestyles=":", lw=1.0, zorder=2)
+    ax.plot([p[0] for p in front], [p[1] for p in front], "-", color=G, lw=1.2, zorder=2)   # straight segments; every vertex a real design
+    ax.hlines(floor_ct, floor_pk, X1, colors=G, linestyles=":", lw=1.2, zorder=2)
     ax.text(X1 / 1.05, floor_ct / 1.12, f"ct floor {floor_ct / 1000:.1f} KB\n(static keys)", color=G, fontsize=9, ha="right", va="top",
             bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.85))
     pts = [  # (pk, ct), marker, facecolour, edgecolour, label, label offset (points), alignment
         (FR, "s", "k", "k", "FrodoKEM-640", (6, -10), "left"),
         (lhp, "s", "white", "k", f"Large-$\\sigma$ LWE ({xs(*lhp)}$\\times$)", (7, 3), "left"),
         ((2241, 4433), "^", "0.5", "0.5", "HQC-1", (6, -3), "left"),
-        (ru, "o", "white", R, f"Rational ACD, no reduction ({float(rx[('0', 'unc')]):.1f}$\\times$)", (-8, -10), "right"),
+        (ru, "o", "white", R, f"Rational ACD,\nno reduction ({float(rx[('0', 'unc')]):.1f}$\\times$)", (8, 0), "left"),
         (rcv, "o", R, R, f"Rational ACD, LWE-covered ({float(rx[('0', 'cov')]):.1f}$\\times$)", (-9, 9), "right"),
         (gh, "o", G, G, None, None, None),
         (gp, "D", G, G, f"GACD, proved ({float(pp['lam']['xfrodo']):.1f}$\\times$)", (8, 2), "left"),

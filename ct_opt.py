@@ -7,18 +7,18 @@ from acd_model import frodo_beta, FRODO, LAMBDA
 from designs import gamma_min_closed
 
 def point(level, L, mu, rho_extra, xi_mode):
-    lam = LAMBDA[level]; beta, _ = frodo_beta(level); B = 2 ** L; H2 = math.log2(2 * B + 1)
+    lam = LAMBDA[level]; beta, _ = frodo_beta(level); B = 2 ** L; H2 = L + 1   # v0.3: e in [-B, B-1], 2B values (was log2(2B+1))
     nct = math.ceil(lam / mu); eps = 2.0 ** (-lam) / (2 * nct); rho = lam + rho_extra
     gamma = 8000
     for _ in range(100):
-        k = math.ceil((gamma + 2 * lam + 2) / H2)
+        k = math.ceil((gamma + 2 * lam + 2 + 2 * math.log2(nct)) / H2)   # v0.3: LHL per chunk, union over nct (as pure_acd_params)
         g = mu + 2 + math.ceil(math.log2(2 * B * math.sqrt(2 * k * math.log(2 / eps)) + 4))
         eta = rho + g
         gn = math.ceil(max(gamma_min_closed(g, beta, rho), eta + lam))
         if gn == gamma: break
         gamma = gn
     s = {"0": 0, "lam": lam}[xi_mode]
-    pk = 36 + math.ceil((k + 2) * (eta + s + 2) / 8)
+    pk = 32 + 2 + math.ceil((k + 1) * (eta + s + 2) / 8)   # v0.3: seed, i0, k+1 deltas (was 36 + (k+2))
     ct = math.ceil(nct * (gamma - rho + 1) / 8)
     return dict(level=level, xi=xi_mode, L=L, mu=mu, rho=rho, g=g, eta=eta, gamma=gamma, k=k, nct=nct, pk=pk, ct=ct)
 
