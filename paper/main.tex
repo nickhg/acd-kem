@@ -765,7 +765,7 @@ diversity this paper is about. Structure cuts both ways: the exact multiple that
 attack~\cite{HG01} and to factoring (classically by ECM at our sizes, an $\eta\approx151$-bit factor, and by Shor), which is why we never publish one (Section~\ref{sec:prelim}); in the rational scheme $X$ is prime
 and there is nothing to factor. As far as anyone knows rational ACD is no easier to attack than GACD; it is only provably no harder than LWE
 (Figure~\ref{fig:redmap}). The rational rows labelled ``proved-length $\xi$'' use the integer scheme's proved compression length; we do not redo the
-compression proof, the FO analysis or the injectivity lemma for the rational scheme. The idea of measuring integrality through a rational divisor came from a review by ChatGPT.
+compression proof, the FO analysis or the injectivity lemma for the rational scheme.
 \begin{table}[ht]\centering\small\resizebox{\textwidth}{!}{\input{tab_decomp}}
 \caption{pk+ct relative to FrodoKEM, decomposed: the rational scheme without a reduction (one-dimensional packaging), times the integer noise floor
 and $Qr_0$ term (giving our scheme), or times the reduction losses (giving the LWE-covered rational scheme).}\label{tab:decomp}\end{table}
@@ -915,7 +915,8 @@ challenge files and their seed commitments at Zenodo, \href{https://doi.org/10.5
 \section*{Acknowledgements}
 AI tools were used throughout: Anthropic's Claude for literature search, checking algebra, writing and running the parameter searches and
 experiments, the implementations, and drafting text; and OpenAI's ChatGPT for reviewing drafts, including an audit of the proofs and the
-observation that a public constant message encoder removes the secret-dependent key-generation condition of an earlier version. All results and
+observation that a public constant message encoder removes the secret-dependent key-generation condition of an earlier version, and the
+suggestion to measure integrality through a rational divisor (Section~\ref{sec:rational}). All results and
 text were checked by the author, who takes full responsibility for the content.
 
 \begin{thebibliography}{CJL+92}
