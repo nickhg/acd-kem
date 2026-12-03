@@ -168,18 +168,20 @@ search PLWE$_f$, the carries of integer arithmetic being the obstacle, and build
 Sized under our cost model, Cheon--Stehl\'e's scheme needs $\xCSOne\times$/$\xCSThree\times$/$\xCSFive\times$ FrodoKEM's pk+ct at levels 1/3/5
 (with CNT seeding, $\xi=0$, ciphertext truncation). Our scheme is about three times smaller at equal $\xi$-mode ($\xHeurOne\times$/$\xHeurThree\times$/$\xHeurFive\times$).
 
-\paragraph{Contributions.}
+\paragraph{Contributions.} The scheme is a variant of DGHV's~\cite{DGHV10}; to our knowledge the following are new.
 \begin{itemize}
 \item \emph{Attack equivalence.} A closed form for the SDA attack on GACD under the 2016 estimate, with the same leading term as the LWE primal attack
-  ($\gamma-\rho$ in the role of $n\log_2q$), explained by GACD's form as one-dimensional LWE over the torus (Proposition~\ref{prop:sda}, Section~\ref{sec:hard}).
-\item \emph{Where the reductions stop.} For integer divisors, integrality blocks the reduction from LWE and the noisy public multiple blocks the converse;
-  with an exact multiple and Gaussian noise the converse goes through (Remark~\ref{rem:pacd}). For contrast, we state the known equivalence of rational ACD
-  and LWE in ACD terms with explicit losses (Proposition~\ref{prop:racd}, Figure~\ref{fig:redmap}).
+  ($\gamma-\rho$ in the role of $n\log_2q$), checked numerically against FrodoKEM's parameters (Proposition~\ref{prop:sda}, Table~\ref{tab:lweacd}). The
+  underlying one-dimensional-LWE view of ACD is Cheon and Stehl\'e's~\cite{CS15}.
+\item \emph{Where the reductions stop.} Cheon and Stehl\'e's reductions need large noise; we separate the reason into two obstructions: integrality blocks
+  the reduction from LWE, and the noisy public multiple blocks the converse. With an exact multiple and Gaussian noise the converse goes through
+  (Remark~\ref{rem:pacd}). For contrast, we state the known equivalence of rational ACD and LWE in ACD terms, with explicit losses
+  (Proposition~\ref{prop:racd}, Figure~\ref{fig:redmap}).
 \item \emph{The price of diversity.} A decomposition of the KEM's bandwidth relative to FrodoKEM into one-dimensional packaging ($\ratUncRange\times$),
   integrality ($\ratIntFacRange\times$) and, alternatively, LWE coverage ($\ratCovFacRange\times$) (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}).
-\item \emph{A cleaner KEM.} A public-constant message encoder (the scalar analogue of the gadget encoder of~\cite{BBL17}) that removes the
-  secret-dependent key-generation condition of DGHV-style schemes, so that IND-CPA rests on plain decisional AGCD (Theorem~\ref{thm:P}), with IND-CCA in
-  the QROM and the injectivity it needs proved (Lemma~\ref{lem:inj}, Theorem~\ref{thm:cca}).
+\item \emph{A cleaner KEM.} A public-constant message encoder, the scalar analogue of the gadget encoder of~\cite{BBL17}, that removes the
+  secret-dependent key-generation condition of DGHV-style schemes, so that IND-CPA rests on plain decisional AGCD (Theorem~\ref{thm:P}); with IND-CCA
+  in the QROM and the injectivity it needs proved (Lemma~\ref{lem:inj}, Theorem~\ref{thm:cca}).
 \end{itemize}
 Supporting this: a proved decryption-failure bound and parameters at levels 1/3/5, about three times smaller than Cheon--Stehl\'e's scheme under the same
 cost model, including static-key sets whose ciphertext floor is $\floorCtOne/\floorCtThree/\floorCtFive$\,KB (Sections~\ref{sec:scheme}--\ref{sec:params});
