@@ -133,22 +133,62 @@ for lv, cap, tag in ((1, 20.0, "One"), (3, 50.0, "Three"), (5, 100.0, "Five")):
     ct, pk = knee(lv, cap); M(f"kneeCt{tag}", fmt(ct)); M(f"kneePk{tag}", f"{pk/1e6:.1f}")
 for lv, tag in ((1, "One"), (3, "Three"), (5, "Five")):
     ct, pk = knee(lv, 2.0); M(f"floorCt{tag}", kb(ct))
-if os.path.exists("results/ct_pareto.csv"):
+if os.path.exists("results/ct_pareto.csv") and os.path.exists("results/rational_points.csv"):
+    # Figure 1 (3 Dec, WC): the level-1 price ladder. Every number is read from results/ (no hand-typed values).
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    par = rd("results/ct_pareto.csv")
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    cols = {1: "#1f77b4", 3: "#d62728", 5: "#2ca02c"}
-    for lv in (1, 3, 5):
-        pts = sorted([(int(r["pk"]), int(r["ct"])) for r in par if r["level"] == str(lv)])
-        ax.step([p[0] for p in pts], [p[1] for p in pts], where="post", color=cols[lv], label=f"pure-ACD P, L{lv} ($\\xi=0$)")
-    comp = {"FrodoKEM-640": (9616, 9720), "FrodoKEM-976": (15632, 15744), "FrodoKEM-1344": (21520, 21632), "HQC-1": (2241, 4433),
-            "McEliece-348864$^\\dagger$": (261120, 96)}
-    for name, (pk, ct) in comp.items():
-        ax.plot(pk, ct, "k^" if "McE" in name else ("ks" if "Frodo" in name else "ko"), ms=5)
-        ax.annotate(name, (pk, ct), textcoords="offset points", xytext=(4, 3), fontsize=7)
-    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("public key (bytes)"); ax.set_ylabel("ciphertext (bytes)")
-    ax.grid(True, which="both", alpha=0.25); ax.legend(fontsize=8, loc="lower left")
-    fig.tight_layout(); fig.savefig(f"{OUT}/fig_frontier.pdf"); plt.close(fig)
+    plt.rcParams.update({"font.size": 10})
+    FR = (9616, 9720); FT = sum(FR)
+    G, R = "#0072B2", "#E69F00"                               # Okabe-Ito blue / orange: colour-blind safe, distinct in greyscale
+    xs = lambda pk, ct: f"{(pk + ct) / FT:.1f}"
+    pp = {r["xi"]: r for r in rd("results/pure_acd_params.csv") if r["level"] == "1"}
+    gh, gp = (int(pp["0"]["pk"]), int(pp["0"]["ct"])), (int(pp["lam"]["pk"]), int(pp["lam"]["ct"]))
+    rp = {(r["xi"], r["kind"]): (int(r["pk"]), int(r["ct"])) for r in rd("results/rational_points.csv") if r["level"] == "1"}
+    rx = {(r["xi"], r["kind"]): r["x"] for r in rd("results/rational_points.csv") if r["level"] == "1"}   # same values as the Table 7 macros
+    ru, rcv = rp[("0", "unc")], rp[("0", "cov")]
+    lh = next(re.search(r"pk=([\d,]+) ct=([\d,]+)", l) for l in open("results/lwe_hedge.txt") if l.startswith("L1 sigma=1*sqrt(n)"))
+    lhp = (int(lh.group(1).replace(",", "")), int(lh.group(2).replace(",", "")))
+    floor_ct, floor_pk = knee(1, 2.0)
+    par = sorted((int(r["pk"]), int(r["ct"])) for r in rd("results/ct_pareto.csv") if r["level"] == "1" and r["xi"] == "0")
+    front = []
+    for pk, ct in par:                                         # keep the non-dominated points only
+        if not front or ct < front[-1][1]: front.append((pk, ct))
+    fig, ax = plt.subplots(figsize=(6.2, 4.3))
+    X0, X1, Y0, Y1 = 1.5e3, 2.0e6, 1.5e3, 1.0e6
+    import numpy as np
+    for c in (1, 3, 10, 30):
+        xv = np.logspace(np.log10(X0), np.log10(c * FT - Y0), 400); yv = c * FT - xv
+        ok = (yv >= Y0) & (yv <= Y1); ax.plot(xv[ok], yv[ok], ls="--", lw=0.8, color="0.65", zorder=1)
+        xl = X0 * 1.08; ax.text(xl, c * FT - xl, f"{c}$\\times$ FrodoKEM" if c == 1 else f"{c}$\\times$", color="0.45", fontsize=9,
+                                ha="left", va="bottom", zorder=1)
+    ax.step([p[0] for p in front] + [X1], [p[1] for p in front] + [front[-1][1]], where="post", color=G, lw=1.2, zorder=2)
+    ax.hlines(floor_ct, floor_pk, X1, colors=G, linestyles=":", lw=1.0, zorder=2)
+    ax.text(X1 / 1.05, floor_ct / 1.12, f"ct floor {floor_ct / 1000:.1f} KB\n(static keys)", color=G, fontsize=9, ha="right", va="top",
+            bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.85))
+    pts = [  # (pk, ct), marker, facecolour, edgecolour, label, label offset (points), alignment
+        (FR, "s", "k", "k", "FrodoKEM-640", (6, -10), "left"),
+        (lhp, "s", "white", "k", f"Large-$\\sigma$ LWE ({xs(*lhp)}$\\times$)", (7, 3), "left"),
+        ((2241, 4433), "^", "0.5", "0.5", "HQC-1", (6, -3), "left"),
+        (ru, "o", "white", R, f"Rational ACD, no reduction ({float(rx[('0', 'unc')]):.1f}$\\times$)", (-8, -10), "right"),
+        (rcv, "o", R, R, f"Rational ACD, LWE-covered ({float(rx[('0', 'cov')]):.1f}$\\times$)", (-9, 9), "right"),
+        (gh, "o", G, G, None, None, None),
+        (gp, "D", G, G, f"GACD, proved ({float(pp['lam']['xfrodo']):.1f}$\\times$)", (8, 2), "left"),
+    ]
+    for (pk, ct), mk, fc, ec, lab, off, ha in pts:
+        ax.plot(pk, ct, mk, ms=6.5 if mk != "D" else 5.5, mfc=fc, mec=ec, mew=1.3, zorder=4)
+        if lab is None: continue
+        ax.annotate(lab, (pk, ct), textcoords="offset points", xytext=off, ha=ha, va="center", fontsize=9, zorder=5,
+                    bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.85))
+    ax.annotate(f"GACD, this paper ({float(pp['0']['xfrodo']):.1f}$\\times$)", gh, xytext=(gh[0] * 1.25, gh[1] / 4.0), textcoords="data",
+                ha="left", va="center", fontsize=9, zorder=5, bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.85),
+                arrowprops=dict(arrowstyle="-", color=G, lw=0.8, shrinkA=0, shrinkB=4, relpos=(0, 0.5)))
+    mc = (261120, 96)                                          # Classic McEliece-348864: ct below the axis
+    ax.annotate("", xy=(mc[0], Y0), xytext=(mc[0], Y0 * 1.9), arrowprops=dict(arrowstyle="->", color="0.45", lw=1.0), zorder=3)
+    ax.annotate("McEliece-348864 (ct 96 B)", (mc[0], Y0 * 1.9), textcoords="offset points", xytext=(0, 3), ha="center", va="bottom",
+                fontsize=9, color="0.35", bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.85))
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1)
+    ax.set_xlabel("public key (bytes)"); ax.set_ylabel("ciphertext (bytes)")
+    ax.grid(True, which="major", alpha=0.2)
+    fig.tight_layout(); fig.savefig(f"{OUT}/fig_frontier.pdf"); fig.savefig("results/fig_frontier_preview.png", dpi=150); plt.close(fig)
     M("haveFrontierFig", "1")
 
 # --- Frodo through the reduction (Step 3); matched noise convention (1 Dec)

@@ -5,6 +5,11 @@ import math, csv
 import rational_coverage_v3 as rc
 from acd_model import FRODO, LAMBDA
 LV = {1: "One", 3: "Three", 5: "Five"}
+def write_points(best, path="results/rational_points.csv"):
+    with open(path, "w") as fh:
+        fh.write("level,xi,kind,pk,ct,x\n")
+        for (xi, lv, kind), r in sorted(best.items(), key=lambda kv: (kv[0][1], kv[0][0], kv[0][2])):
+            fh.write(f"{lv},{xi},{kind},{r['pk']},{r['ct']},{r['x']:.4f}\n")
 out = {}
 def M(k, v): out[k] = v
 P = {(r["level"], r["xi"]): float(r["tot"]) / (FRODO[int(r["level"])]["pk"] + FRODO[int(r["level"])]["ct"]) for r in csv.DictReader(open("results/pure_acd_params.csv"))}
@@ -43,6 +48,7 @@ for lv in (1, 3, 5):
     eps = 2.0 ** -lam / (8 * k)
     ls = logs / k + 0.5 * math.log2(math.log(2 * k * (1 + 1 / eps)) / math.pi) - 0.5 * math.log2(2 * math.pi)
     amp = ls + 0.5 * math.log2(k); M(f"convAmp{LV[lv]}", f"{amp:.0f}"); M(f"convAmpRate{LV[lv]}", f"{-g + amp + chain:.1f}")
+write_points(best)   # results/rational_points.csv: pk/ct of every design behind the macros (Figure 1 reads it)
 with open("paper/rational_numbers.tex", "w") as fh:
     for k_, v in out.items(): fh.write(f"\\newcommand{{\\{k_}}}{{{v}}}\n")
 rc.write_table(); rc.write_decomp()

@@ -64,7 +64,7 @@ $n\log_2q$: the same cost per unit of lattice volume (Proposition~\ref{prop:sda}
 the converse; partial ACD, with an exact multiple and Gaussian noise, reduces to LWE (Remark~\ref{rem:pacd}). Small-noise GACD is not known to reduce to
 LWE in either direction.
 (iii)~\emph{Price.} Sized against FrodoKEM under one cost model, one-dimensional packaging costs about $\ratUncOne\times$; from there, integrality costs $\ratIntFacOne\times$ (our
-scheme) and, alternatively, coverage of the rational scheme by known reductions costs $\ratCovFacOne\times$ (Table~\ref{tab:decomp}). Our integer KEM costs
+scheme) and, alternatively, coverage of the rational scheme by known reductions costs $\ratCovFacOne\times$ (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}). Our integer KEM costs
 ten to twenty-two times FrodoKEM (Section~\ref{sec:params}).
 
 \paragraph{Why price diversity.} The deployed or standardised post-quantum KEMs rest on LWE variants (Module-LWE, plain LWE in FrodoKEM) and on
@@ -566,12 +566,16 @@ $\pkQOne$\,KB and the ct is $\ctQOne$\,KB ($\xQOne\times$; $\xQThree\times$ and 
 \paragraph{Static keys.} When the pk is fetched once, the ciphertext is the per-message cost. A truncated ciphertext integer costs $\gamma-\rho$
 bits, and SDA fixes $\gamma-\rho\ge\Gamma(g)$, so raising $\rho$ buys nothing: the only levers are fewer, wider chunks (larger $\mu$, hence larger $g$)
 and smaller coefficients. The ct floor is $\floorCtOne$/$\floorCtThree$/$\floorCtFive$\,KB, reached at a pk of $\kneePkOne$/$\kneePkThree$/$\kneePkFive$\,MB;
-a larger pk does not help (Figure~\ref{fig:frontier}). An earlier version of our model omitted the $\rho+1$ in Proposition~\ref{prop:sda} and showed a
+a larger pk does not help (Figure~\ref{fig:frontier} shows level~1). An earlier version of our model omitted the $\rho+1$ in Proposition~\ref{prop:sda} and showed a
 spurious ``knee'' with sub-kilobyte ciphertexts at $\gamma-\rho\approx\lambda+g$; those points are broken by SDA in dimension $\approx10$.
 \begin{figure}[ht]\centering
-\IfFileExists{fig_frontier.pdf}{\includegraphics[width=0.8\textwidth]{fig_frontier.pdf}}{\todo{figure: run make\_numbers.py after results/ct\_pareto.csv exists}}
-\caption{Ciphertext vs public key: Pareto fronts of option P ($\xi=0$, Hoeffding-bounded) at levels 1/3/5, with comparators. $^\dagger$McEliece has a
-quasi-polynomial distinguisher (not practical at deployed parameters).}\label{fig:frontier}\end{figure}
+\IfFileExists{fig_frontier.pdf}{\includegraphics[width=\textwidth]{fig_frontier.pdf}}{\todo{figure: run make\_numbers.py after results/ct\_pareto.csv exists}}
+\caption{Public key against ciphertext at NIST level~1. Dashed grey curves mark total bandwidth (pk${}+{}$ct) of 1, 3, 10 and 30 times FrodoKEM-640.
+One-dimensional packaging moves a scheme from FrodoKEM to the rational-divisor KEM ($\ratUncOne\times$, orange circle); from there, integrality (our GACD
+KEM, blue: $\xHeurOne\times$ heuristic, $\xProvOne\times$ proved) or LWE coverage of the rational scheme ($\ratCovOne\times$, filled orange) each cost a further
+$\ratIntFacOne$--$\ratCovFacOne\times$ (Table~\ref{tab:decomp}). The blue line is our scheme's Pareto front ($\xi=0$, Hoeffding-bounded); for static keys its
+ciphertext cannot go below $\floorCtOne$\,KB, whatever the public key. Large-$\sigma$ LWE ($\lhXOne\times$) is the hedge against~\cite{GHH26}; HQC and Classic
+McEliece (ct 96\,B, below the axis) are shown for context.}\label{fig:frontier}\end{figure}
 
 \section{What the LWE reduction covers}\label{sec:lwered}
 We write $\mathsf A\le\mathsf B$ when $\mathsf A$ reduces to $\mathsf B$: a solver for $\mathsf B$ gives a solver for $\mathsf A$, so $\mathsf B$ is at least as
