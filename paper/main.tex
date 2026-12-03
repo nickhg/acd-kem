@@ -170,25 +170,24 @@ Sized under our cost model, Cheon--Stehl\'e's scheme needs $\xCSOne\times$/$\xCS
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item A closed form for the SDA attack on GACD under the 2016 estimate, with the same leading term as the LWE primal attack
-  (Proposition~\ref{prop:sda}, Table~\ref{tab:lweacd}, Section~\ref{sec:hard}); checks against Cohn--Heninger, hybrids and quantum noise search, and a
-  red-team pass over quantum, combinatorial and regime-specific attacks that finds none exploiting the small-gap regime (Section~\ref{sec:redteam},
-  Remark~\ref{rem:ss}).
-\item The reduction map (Figure~\ref{fig:redmap}): rational ACD is polynomially equivalent to LWE given enough samples (Proposition~\ref{prop:racd}),
-  integrality and the noisy multiple are the two obstructions for GACD, and partial ACD with Gaussian noise reduces to LWE (Remark~\ref{rem:pacd}); with
-  a precise account of what the LWE$\to$AGCD reduction covers (Section~\ref{sec:lwered}).
-\item The price decomposition (Table~\ref{tab:decomp}): one-dimensional packaging $\ratUncRange\times$ (heuristic compression); from there integrality $\ratIntFacRange\times$ or, alternatively,
-  LWE coverage of the rational scheme $\ratCovFacRange\times$; and covering our scheme from LWE a further $\ratIntCovRatio\times$ (Section~\ref{sec:rational}); why FrodoKEM packages LWE more
-  cheaply (Section~\ref{sec:why}); and FrodoKEM pushed through the reduction, with an entropy accounting (Section~\ref{sec:frodo}).
-\item The integer KEM, a variant of the DGHV public-key scheme~\cite{DGHV10}: a public-constant message encoder (the scalar analogue of the gadget
-  encoder of~\cite{BBL17}) that removes the secret-dependent key-generation conditions of the scalar predecessors, so that IND-CPA rests on plain decisional
-  AGCD (Theorem~\ref{thm:P}; self-audit in Appendix~\ref{app:audit}); IND-CCA in the QROM with injectivity proved (Lemma~\ref{lem:inj},
-  Theorem~\ref{thm:cca}); a proved decryption-failure bound; parameters at levels 1/3/5 about three times smaller than Cheon--Stehl\'e's scheme under
-  the same cost model, including static-key sets whose ciphertext floor is $\floorCtOne/\floorCtThree/\floorCtFive$\,KB for public keys up to about
-  $\kneePkFive$\,MB (Sections~\ref{sec:scheme}--\ref{sec:params}).
-\item A C and Python implementation with dudect tests, toy lattice validations and challenge instances, including a level-1 public key of the
-  scheme itself: recover $p$ (Section~\ref{sec:impl}).
+\item \emph{Attack equivalence.} A closed form for the SDA attack on GACD under the 2016 estimate, with the same leading term as the LWE primal attack
+  ($\gamma-\rho$ in the role of $n\log_2q$), explained by GACD's form as one-dimensional LWE over the torus (Proposition~\ref{prop:sda}, Section~\ref{sec:hard}).
+\item \emph{Where the reductions stop.} For integer divisors, integrality blocks the reduction from LWE and the noisy public multiple blocks the converse;
+  with an exact multiple and Gaussian noise the converse goes through (Remark~\ref{rem:pacd}). For contrast, we state the known equivalence of rational ACD
+  and LWE in ACD terms with explicit losses (Proposition~\ref{prop:racd}, Figure~\ref{fig:redmap}).
+\item \emph{The price of diversity.} A decomposition of the KEM's bandwidth relative to FrodoKEM into one-dimensional packaging ($\ratUncRange\times$),
+  integrality ($\ratIntFacRange\times$) and, alternatively, LWE coverage ($\ratCovFacRange\times$) (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}).
+\item \emph{A cleaner KEM.} A public-constant message encoder (the scalar analogue of the gadget encoder of~\cite{BBL17}) that removes the
+  secret-dependent key-generation condition of DGHV-style schemes, so that IND-CPA rests on plain decisional AGCD (Theorem~\ref{thm:P}), with IND-CCA in
+  the QROM and the injectivity it needs proved (Lemma~\ref{lem:inj}, Theorem~\ref{thm:cca}).
 \end{itemize}
+Supporting this: a proved decryption-failure bound and parameters at levels 1/3/5, about three times smaller than Cheon--Stehl\'e's scheme under the same
+cost model, including static-key sets whose ciphertext floor is $\floorCtOne/\floorCtThree/\floorCtFive$\,KB (Sections~\ref{sec:scheme}--\ref{sec:params});
+the cost of covering our scheme from LWE, a further $\ratIntCovRatio\times$ (Section~\ref{sec:rational}); why FrodoKEM packages LWE more cheaply, and
+FrodoKEM pushed through the reduction (Sections~\ref{sec:why} and~\ref{sec:frodo}); a red-team pass over quantum, combinatorial and regime-specific
+attacks (Section~\ref{sec:redteam}, Remark~\ref{rem:ss}); a proof self-audit (Appendix~\ref{app:audit}); and a C and Python implementation with dudect
+tests, toy lattice validations and challenge instances, including a level-1 public key of the scheme itself (Section~\ref{sec:impl}).
+
 \paragraph{Roadmap.} The reductions are in Sections~\ref{sec:lwered} and~\ref{sec:rational} (Figure~\ref{fig:redmap}, Proposition~\ref{prop:racd},
 Remark~\ref{rem:pacd}), the attack comparison in Section~\ref{sec:hard} (Proposition~\ref{prop:sda}), and the costs in Sections~\ref{sec:params}
 and~\ref{sec:rational} (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}), with Sections~\ref{sec:why} and~\ref{sec:frodo} on why FrodoKEM packages LWE more cheaply. Sections~\ref{sec:scheme}
