@@ -1,0 +1,6 @@
+L1 sigma=1*sqrt(n): n=712 log2q=22 sigma=26.7 pk=15,680 ct=15,840 = 1.63x FrodoKEM
+L1 sigma=2*sqrt(n): n=728 log2q=24 sigma=54.0 pk=17,488 ct=17,664 = 1.82x FrodoKEM
+L3 sigma=1*sqrt(n): n=1056 log2q=24 sigma=32.5 pk=25,360 ct=25,536 = 1.62x FrodoKEM
+L3 sigma=2*sqrt(n): n=1076 log2q=26 sigma=65.6 pk=27,992 ct=28,184 = 1.79x FrodoKEM
+L5 sigma=1*sqrt(n): n=1444 log2q=26 sigma=38.0 pk=37,560 ct=37,752 = 1.75x FrodoKEM
+L5 sigma=2*sqrt(n): n=1468 log2q=28 sigma=76.6 pk=41,120 ct=41,328 = 1.91x FrodoKEM

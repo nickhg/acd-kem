@@ -1,0 +1,3 @@
+L1: g=18 eta=146 gamma=19112 tau=19370 | pk raw=46.3 MB, CNT(xi=0)=353.6 KB | ct=305.8 KB, truncated=303.8 KB | best pk+ct=657.3 KB = 34.0x Frodo
+L3: g=18 eta=210 gamma=25756 tau=26142 | pk raw=84.2 MB, CNT(xi=0)=686.3 KB | ct=618.1 KB, truncated=613.6 KB | best pk+ct=1299.9 KB = 41.4x Frodo
+L5: g=18 eta=274 gamma=32228 tau=32742 | pk raw=131.9 MB, CNT(xi=0)=1121.5 KB | ct=1031.3 KB, truncated=1023.2 KB | best pk+ct=2144.6 KB = 49.7x Frodo

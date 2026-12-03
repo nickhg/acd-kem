@@ -1,0 +1,25 @@
+L1 xi=128: binary best   449,866 (23.27x) | OPT gauss L=5 mu=4 g=19 gamma=21110 k=3668 pk=126,188 ct=83,936 tot=210,124 = 10.87x
+L1 xi=  0: binary best   275,770 (14.26x) | OPT gauss L=4 mu=4 g=18 gamma=19112 k=4014 pk=73,324 ct=75,944 tot=149,268 = 7.72x
+L3 xi=192: binary best 1,032,904 (32.92x) | OPT unif L=5 mu=4 g=20 gamma=31195 k=5244 pk=264,955 ct=186,030 tot=450,985 = 14.37x
+L3 xi=  0: binary best   628,768 (20.04x) | OPT unif L=5 mu=6 g=22 gamma=37159 k=6235 pk=166,872 ct=147,876 tot=314,748 = 10.03x
+L5 xi=256: binary best 1,721,302 (39.89x) | OPT unif L=6 mu=4 g=21 gamma=42569 k=6145 pk=409,576 ct=338,520 tot=748,096 = 17.34x
+L5 xi=  0: binary best 1,042,710 (24.16x) | OPT gauss L=5 mu=6 g=22 gamma=46338 k=8043 pk=279,596 ct=247,702 tot=527,297 = 12.22x
+
+L1 xi=0 uniform-e profile (best mu): L, k, g, gamma, pk, ct, tot
+  L= 0 mu= 3 k=  8818 g=15 gamma= 13718 pk= 157,690 ct= 73,057 tot= 230,746
+  L= 2 mu= 4 k=  5512 g=17 gamma= 17214 pk=  99,973 ct= 68,352 tot= 168,325
+  L= 4 mu= 4 k=  4236 g=19 gamma= 21110 pk=  77,905 ct= 83,936 tot= 161,841
+  L= 6 mu= 6 k=  4331 g=23 gamma= 30101 pk=  81,817 ct= 82,431 tot= 164,249
+  L= 8 mu= 4 k=  3106 g=22 gamma= 27703 pk=  58,307 ct=110,308 tot= 168,615
+  L=10 mu= 8 k=  4259 g=29 gamma= 46586 pk=  83,654 ct= 92,920 tot= 176,574
+  L=12 mu= 8 k=  4088 g=31 gamma= 52881 pk=  81,321 ct=105,510 tot= 186,831
+  L=14 mu= 8 k=  3989 g=33 gamma= 59576 pk=  80,351 ct=118,900 tot= 199,251
+  L=16 mu= 8 k=  3937 g=35 gamma= 66670 pk=  80,289 ct=133,088 tot= 213,377
+  L=18 mu=12 k=  4769 g=41 gamma= 90352 pk= 100,819 ct=124,061 tot= 224,880
+  L=20 mu=12 k=  4729 g=43 gamma= 99046 pk= 101,157 ct=136,015 tot= 237,172
+  L=22 mu=16 k=  5556 g=49 gamma=127525 pk= 123,003 ct=127,399 tot= 250,402
+  L=24 mu=16 k=  5524 g=51 gamma=137818 pk= 123,676 ct=137,692 tot= 261,368
+  L=26 mu=16 k=  5510 g=53 gamma=148511 pk= 124,741 ct=148,385 tot= 273,126
+  L=28 mu=16 k=  5513 g=55 gamma=159603 pk= 126,188 ct=159,477 tot= 285,665
+  L=30 mu=16 k=  5528 g=57 gamma=171095 pk= 127,913 ct=170,969 tot= 298,882
+  L=32 mu=16 k=  5553 g=59 gamma=182987 pk= 129,880 ct=182,861 tot= 312,741

@@ -1,0 +1,11 @@
+beta_SDA under the old (uniform 0.47) and matched (std, sqrt(2/3)) conventions; 'amp' = pairs treated as independent
+level  case             g     gamma    eta      rho   need_t  m  info_short(bits)  d<=m+1   amp(0.47,g-0.5)  amp(matched,g-0.5)  amp(matched,diff)  beta*
+L1  optimistic       13.51    19195     9609     9596    710  640        951          inf          434              500                471   486
+L1  +lemma1          10.23    19192     9606     9596    938  640       3051          inf          799              940                877   486
+L1  +L_dim=sqrt(n)s   4.08    19198     9606     9602   2351  640       6984          inf         3658             5246               4427   486
+L3  optimistic       14.80    31227    15626    15611   1055  976       1173          inf          644              728                691   707
+L3  +lemma1          11.23    31223    15622    15611   1390  976       4648          inf         1156             1336               1256   707
+L3  +L_dim=sqrt(n)s   5.07    31229    15622    15617   3081  976      10667          inf         4325             5555               4961   707
+L5  optimistic       15.51    43002    21514    21499   1386 1344        652          inf          853              957                911   930
+L5  +lemma1          11.75    42999    21511    21499   1830 1344       5708          inf         1522             1743               1644   930
+L5  +L_dim=sqrt(n)s   6.07    43004    21511    21505   3543 1344      13344          inf         4641             5639               5174   930

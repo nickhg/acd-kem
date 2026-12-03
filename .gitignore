@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+c/acdkem
+c/acdkem_avx2
+c/acdkem_omp
+c/dudect_acdkem
+third_party/
+challenges/*.txt
+!challenges/README.md
+challenges/secrets/
+*.aux
+*.log
+*.out
+paper/*.pdf
+acd_challenges_v0.tar.gz

@@ -1,0 +1,15 @@
+== existing rows described as LWE-covered (L1) ==
+P CS-regime (1,496x): n log q ~ 10480, gap 13: beta_src = none 511, lemma1 297, lemma1+Ldim 120  (Frodo-640 beta* = 486)
+E CS-regime (128x): n log q ~ 9083, gap 12: beta_src = none 513, lemma1 288, lemma1+Ldim 110  (Frodo-640 beta* = 486)
+static-key knee: gamma - eta ~ lam + O(1) ~ 130 bits => n log q ~ 130: trivial (beta_src = minimum)
+
+== meaningfully LWE-covered P (source LWE at beta >= beta*), binary e (LHL k = gamma + 2 lam + 2), CNT xi = lam, MSB + truncation ==
+L1 losses=none         mu=1 g=16 src n log q=14,772 gamma=30,703 eta=15,431 k=30,961 | pk=60.2 MB ct=244.6 KB = 3,127x Frodo
+L1 losses=noise        mu=1 g=16 src n log q=36,231 gamma=72,622 eta=36,392 k=72,880 | pk=332.7 MB ct=580.0 KB = 17,238x Frodo
+L1 losses=noise+adv    mu=1 g=16 src n log q=40,924 gamma=82,008 eta=41,085 k=82,266 | pk=423.8 MB ct=655.1 KB = 21,953x Frodo
+L3 losses=none         mu=1 g=16 src n log q=19,963 gamma=41,490 eta=20,857 k=41,876 | pk=110.2 MB ct=495.6 KB = 3,528x Frodo
+L3 losses=noise        mu=1 g=17 src n log q=53,921 gamma=108,068 eta=54,147 k=108,454 | pk=736.7 MB ct=1294.6 KB = 23,521x Frodo
+L3 losses=noise+adv    mu=1 g=17 src n log q=59,185 gamma=118,596 eta=59,411 k=118,982 | pk=886.5 MB ct=1420.9 KB = 28,300x Frodo
+L5 losses=none         mu=1 g=17 src n log q=27,948 gamma=57,947 eta=29,118 k=58,461 | pk=214.7 MB ct=923.1 KB = 4,996x Frodo
+L5 losses=noise        mu=1 g=17 src n log q=68,665 gamma=137,621 eta=68,956 k=138,135 | pk=1195.1 MB ct=2197.9 KB = 27,747x Frodo
+L5 losses=noise+adv    mu=1 g=17 src n log q=73,869 gamma=148,029 eta=74,160 k=148,543 | pk=1381.8 MB ct=2364.4 KB = 32,077x Frodo

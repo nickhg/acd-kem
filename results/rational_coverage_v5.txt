@@ -1,0 +1,28 @@
+== compression xi=0
+  L1: noise losses only   9.4x | + advantage:  11.1x  [loss 10.1 b, adv 34.0 b, beta_src 603, source n=2206 logq=39.7; L=4 mu=10 sigma_r=2^3 eta=31 gamma=87,512 k=17,556; pk 72 KB ct 142 KB] | paper 1 10.05x
+  L3: noise losses only  10.5x | + advantage:  12.0x  [loss 10.6 b, adv 36.9 b, beta_src 834, source n=3065 logq=42.8; L=4 mu=12 sigma_r=2^2.5 eta=33 gamma=131,118 k=26,303; pk 115 KB ct 262 KB] | paper 1 12.83x
+  L5: noise losses only  12.5x | + advantage:  13.9x  [loss 10.9 b, adv 37.5 b, beta_src 1059, source n=3766 logq=43.5; L=4 mu=12 sigma_r=2^3 eta=34 gamma=163,995 k=32,904; pk 148 KB ct 451 KB] | paper 1 15.22x
+== compression xi=lam
+  L1: noise losses only  18.6x | + advantage:  22.3x  [loss 10.1 b, adv 35.5 b, beta_src 608, source n=2314 logq=41.3; L=8 mu=8 sigma_r=2^2.5 eta=32 gamma=95,472 k=10,638; pk 239 KB ct 191 KB] | paper 1 14.58x
+  L3: noise losses only  22.7x | + advantage:  25.9x  [loss 10.6 b, adv 37.2 b, beta_src 835, source n=3093 logq=43.1; L=9 mu=8 sigma_r=2^4 eta=35 gamma=133,339 k=13,374; pk 413 KB ct 400 KB] | paper 1 18.65x
+  L5: noise losses only  27.5x | + advantage:  30.9x  [loss 11.0 b, adv 41.1 b, beta_src 1071, source n=4132 logq=47.2; L=10 mu=10 sigma_r=2^2.5 eta=37 gamma=195,201 k=17,794; pk 698 KB ct 634 KB] | paper 1 22.16x
+== integer GACD covered by the same chain + Lemma 3 flooding (paper 1 structure), vs rational covered
+  xi=0   L1: integer covered     6553x (pk 125.8 MB, ct 947 KB) | rational covered  11.1x | ratio 590
+  xi=0   L3: integer covered     7963x (pk 247.7 MB, ct 2131 KB) | rational covered  12.0x | ratio 662
+  xi=0   L5: integer covered     8861x (pk 378.8 MB, ct 3513 KB) | rational covered  13.9x | ratio 638
+  xi=lam L1: integer covered     6569x (pk 126.1 MB, ct 947 KB) | rational covered  22.3x | ratio 295
+  xi=lam L3: integer covered     7982x (pk 248.3 MB, ct 2131 KB) | rational covered  25.9x | ratio 308
+  xi=lam L5: integer covered     8882x (pk 379.8 MB, ct 3513 KB) | rational covered  30.9x | ratio 288
+wrote paper/tab_rational.tex
+L1 heuristic: rational uncovered 4.66x | x2.16 -> integer 10.05x | x2.38 -> rational covered 11.10x
+L3 heuristic: rational uncovered 5.44x | x2.36 -> integer 12.83x | x2.21 -> rational covered 12.03x
+L5 heuristic: rational uncovered 6.40x | x2.38 -> integer 15.22x | x2.17 -> rational covered 13.88x
+L1 proved-length $\xi$: rational uncovered 9.97x | x1.46 -> integer 14.58x | x2.23 -> rational covered 22.26x
+L3 proved-length $\xi$: rational uncovered 12.14x | x1.54 -> integer 18.65x | x2.13 -> rational covered 25.91x
+L5 proved-length $\xi$: rational uncovered 14.93x | x1.48 -> integer 22.16x | x2.07 -> rational covered 30.89x
+L1 heuristic: rational uncovered 4.66x | x2.16 -> integer 10.05x | x2.38 -> rational covered 11.10x
+L3 heuristic: rational uncovered 5.44x | x2.36 -> integer 12.83x | x2.21 -> rational covered 12.03x
+L5 heuristic: rational uncovered 6.40x | x2.38 -> integer 15.22x | x2.17 -> rational covered 13.88x
+L1 proved-length $\xi$: rational uncovered 9.97x | x1.46 -> integer 14.58x | x2.23 -> rational covered 22.26x
+L3 proved-length $\xi$: rational uncovered 12.14x | x1.54 -> integer 18.65x | x2.13 -> rational covered 25.91x
+L5 proved-length $\xi$: rational uncovered 14.93x | x1.48 -> integer 22.16x | x2.07 -> rational covered 30.89x

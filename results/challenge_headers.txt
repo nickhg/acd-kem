@@ -1,0 +1,30 @@
+== acd_112.txt
+# ACD challenge v0, est. 112-bit (core-SVP 0.292*beta, beta=384; noise search 2^rho)
+# rho=112 eta=132 gamma=19393 gap=20 samples=2910
+# commitment SHA3-256(seed) = c92ca36729c0403b434ffb80d9d3accc58487f40d4cfc9b5b068fa8096943227
+# check: SHA3-256(p as hex) = d03f06fe1b5a8162e860729e8813928a7331fe12c8fd9a1ec5e3f77baf7d7937
+== acd_128.txt
+# ACD challenge v0, est. 128-bit (core-SVP 0.292*beta, beta=439; noise search 2^rho)
+# rho=128 eta=148 gamma=21471 gap=20 samples=3222
+# commitment SHA3-256(seed) = b2546645d64c4a50223987a3b613bb0da46948d02a70ad37f38487ec975b85d1
+# check: SHA3-256(p as hex) = 98cf4637718bfdfdd7631e6003a34bbaf448a31c19d8504f7f72ee7269ae6340
+== acd_64.txt
+# ACD challenge v0, est. 64-bit (core-SVP 0.292*beta, beta=220; noise search 2^rho)
+# rho=64 eta=84 gamma=12945 gap=20 samples=1944
+# commitment SHA3-256(seed) = 36dd13652de8c7633847d38bd0beaf2b7ccd8cabc69ff92bc2a7138ea99fab48
+# check: SHA3-256(p as hex) = 4bcbd866471fe34892dab8bd2a04f2dc6495be232208868f00fd543cb67a099d
+== acd_80.txt
+# ACD challenge v0, est. 80-bit (core-SVP 0.292*beta, beta=274; noise search 2^rho)
+# rho=80 eta=100 gamma=15118 gap=20 samples=2268
+# commitment SHA3-256(seed) = a1a50fa0ffb0dcbed6e08fe72aa637a5092e80a3258c3889d0bfbbf42d18b965
+# check: SHA3-256(p as hex) = 3d3dc980e0a631a014af0b3bf4740060ea216dc9cf17a733340a08a74ef5fded
+== acd_96.txt
+# ACD challenge v0, est. 96-bit (core-SVP 0.292*beta, beta=329; noise search 2^rho)
+# rho=96 eta=116 gamma=17278 gap=20 samples=2592
+# commitment SHA3-256(seed) = a5c465da9efe63cc86d008346541d2f067bb81f52a0a72aeeac1d6931ac357f3
+# check: SHA3-256(p as hex) = 7253a626bd1748fa3ec30d3838886bf3cb82bd60a135fe3857d2b8fccce3e259
+== spec_L1_xi0.txt
+# ACD spec-key challenge v0: recover p from this pure-ACD-KEM public key (level 1, xi-mode 0)
+# rho=128 eta=151 gamma=30101 gap=23 k+2=5064 L=5 mu=5 s=0
+# pk serialisation: seed(32 B) || i0 (2 B) || i1 (2 B) || delta_i packed at eta+s+2 bits; x_i = chi(seed,i) - (delta_i - 2^rho),
+# chi(seed,i) as in pure_acd_kem.py. The expanded samples x_i follow, one per line (hex), for convenience.

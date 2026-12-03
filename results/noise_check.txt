@@ -1,0 +1,3 @@
+L1: 150 chunks, worst log2(|noise| / (A/2)) = -5.10  (failure iff >= 0)
+L3: 150 chunks, worst log2(|noise| / (A/2)) = -5.42  (failure iff >= 0)
+L5: 150 chunks, worst log2(|noise| / (A/2)) = -4.72  (failure iff >= 0)

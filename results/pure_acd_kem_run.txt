@@ -1,0 +1,12 @@
+L1 xi=0  (s=  0) L=5 mu=5 k=5062 gamma=30101 | pk=96,864 B ct=97,416 B | keygen 0.49s expand 0.07s encaps 0.17s decaps 0.17s | fails 0/5 | KAT H(pk)=df3148a8cfe52c10 H(ct)=bb8454bb1fc88a63 K=04cf4fbb08ad6f1a
+L1 xi=rd (s= 15) L=5 mu=5 k=5062 gamma=30101 | pk=106,357 B ct=97,416 B | keygen 0.31s expand 0.07s encaps 0.15s decaps 0.15s | fails 0/5 | KAT H(pk)=5845d14a0c3da31c H(ct)=ef67de3933ba5e48 K=4cb523f02725aac9
+L1 xi=lam(s=148) L=7 mu=5 k=4433 gamma=35196 | pk=167,972 B ct=113,975 B | keygen 0.96s expand 0.07s encaps 0.17s decaps 0.17s | fails 0/5 | KAT H(pk)=c8890167deae41f6 H(ct)=ab1ccd1e591c8310 K=6929d0f9e97bc8c3
+L1 xi=0aes(s=  0) L=5 mu=5 k=5062 gamma=30101 | pk=96,864 B ct=97,416 B | keygen 1.01s expand 0.10s encaps 0.15s decaps 0.15s | fails 0/5 | KAT H(pk)=19a6591b452c1f5f H(ct)=0f2dad3008d007b1 K=59ce60797ab67373
+L3 xi=0  (s=  0) L=6 mu=6 k=7294 gamma=50658 | pk=200,647 B ct=201,868 B | keygen 1.14s expand 0.16s encaps 0.42s decaps 0.41s | fails 0/5 | KAT H(pk)=ccb65c915252361b H(ct)=6313ed9b5d6e47bd K=d2b181b14bb3a06e
+L3 xi=rd (s= 15) L=6 mu=6 k=7294 gamma=50658 | pk=214,325 B ct=201,868 B | keygen 0.53s expand 0.16s encaps 0.42s decaps 0.42s | fails 0/5 | KAT H(pk)=7d240d1b5e6e0727 H(ct)=0a5c491cfdf6794e K=dcd95a51f3ccbd29
+L3 xi=lam(s=212) L=8 mu=6 k=6510 gamma=58194 | pk=353,256 B ct=232,012 B | keygen 0.51s expand 0.17s encaps 0.48s decaps 0.45s | fails 0/5 | KAT H(pk)=07d78926bde4d4f9 H(ct)=553036d5dfbc4f20 K=9b5ca89d6027ad0d
+L3 xi=0aes(s=  0) L=6 mu=6 k=7294 gamma=50658 | pk=200,647 B ct=201,868 B | keygen 3.94s expand 0.17s encaps 0.43s decaps 0.44s | fails 0/5 | KAT H(pk)=6114bd348a0770f5 H(ct)=0a41673d796aaf4a K=7de923794886bbc7
+L5 xi=0  (s=  0) L=7 mu=8 k=9718 gamma=77219 | pk=348,704 B ct=307,856 B | keygen 1.04s expand 0.34s encaps 0.87s decaps 0.91s | fails 0/5 | KAT H(pk)=89dc3041bc1dbf82 H(ct)=2e98580b1d0e371b K=9d55ab16711a8332
+L5 xi=rd (s= 16) L=7 mu=8 k=9718 gamma=77219 | pk=368,142 B ct=307,856 B | keygen 2.38s expand 0.31s encaps 1.00s decaps 1.04s | fails 0/5 | KAT H(pk)=cccac11485ee6d98 H(ct)=22c8f497842d0a5c K=a0494c57786037af
+L5 xi=lam(s=276) L=8 mu=6 k=8095 gamma=72325 | pk=568,778 B ct=387,377 B | keygen 12.74s expand 0.26s encaps 1.16s decaps 1.14s | fails 0/5 | KAT H(pk)=26635d09a17ac120 H(ct)=c4aca83b966dc6cc K=d1d3f1e9dd26c127
+L5 xi=0aes(s=  0) L=7 mu=8 k=9718 gamma=77219 | pk=348,704 B ct=307,856 B | keygen 2.54s expand 0.26s encaps 0.91s decaps 0.93s | fails 0/5 | KAT H(pk)=3064d9db6f05ac1c H(ct)=8bb3ad5b4bb821f9 K=bf980fe7ab536fc3

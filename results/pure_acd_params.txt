@@ -1,0 +1,9 @@
+L1 xi=0  (s=  0) L=5 mu=5 g=23 eta=151 gamma=30101 k=5062 nct=26 | pk=96,864 ct=97,416 tot=194,280 = 10.05x
+L1 xi=rd (s= 15) L=5 mu=5 g=23 eta=151 gamma=30101 k=5062 nct=26 | pk=106,357 ct=97,416 tot=203,773 = 10.54x
+L1 xi=lam(s=148) L=7 mu=5 g=25 eta=153 gamma=35196 k=4433 nct=26 | pk=167,972 ct=113,975 tot=281,947 = 14.58x
+L3 xi=0  (s=  0) L=6 mu=6 g=26 eta=218 gamma=50658 k=7294 nct=32 | pk=200,647 ct=201,868 tot=402,515 = 12.83x
+L3 xi=rd (s= 15) L=6 mu=6 g=26 eta=218 gamma=50658 k=7294 nct=32 | pk=214,325 ct=201,868 tot=416,193 = 13.26x
+L3 xi=lam(s=212) L=8 mu=6 g=28 eta=220 gamma=58194 k=6510 nct=32 | pk=353,256 ct=232,012 tot=585,268 = 18.65x
+L5 xi=0  (s=  0) L=7 mu=8 g=29 eta=285 gamma=77219 k=9718 nct=32 | pk=348,704 ct=307,856 tot=656,560 = 15.22x
+L5 xi=rd (s= 16) L=7 mu=8 g=29 eta=285 gamma=77219 k=9718 nct=32 | pk=368,142 ct=307,856 tot=675,998 = 15.67x
+L5 xi=lam(s=276) L=8 mu=6 g=28 eta=284 gamma=72325 k=8095 nct=43 | pk=568,778 ct=387,377 tot=956,155 = 22.16x

@@ -1,0 +1,6 @@
+L1 xi=0 keygen mean 0.119s over 20 keys (mean 5.9 tries)
+L1 xi=0aes keygen mean 0.064s over 20 keys (mean 6.5 tries)
+L3 xi=0 keygen mean 0.304s over 20 keys (mean 6.2 tries)
+L3 xi=0aes keygen mean 0.174s over 20 keys (mean 11.9 tries)
+L5 xi=0 keygen mean 0.567s over 20 keys (mean 8.0 tries)
+L5 xi=0aes keygen mean 0.349s over 20 keys (mean 12.0 tries)

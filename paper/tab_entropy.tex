@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrr}
+\toprule
+object (L1) & wire bits & secret $H$ ($H_\infty$) & pseudo-entropy & secret / wire \\
+\midrule
+FrodoKEM-640 pk & 76{,}928 & 36{,}173 (28{,}786) & 40{,}755 & 47.0\% \\
+FrodoKEM-640 ct & 77{,}760 & 36{,}527 (29{,}094) & 41{,}233 & 47.0\% \\
+Frodo pk, one secret column & 9{,}600 & 4{,}522 (3{,}598) & 5{,}078 & 47.1\% \\
+mapped AGCD, same column & 12{,}285{,}440 & 4{,}522 (3{,}598) & 12{,}280{,}918 & 0.0\% \\
+option P pk ($\xi=0$) & 772{,}176 & 650{,}956 (650{,}956) & 121{,}220 & 84.3\% \\
+option P ct$^\ddagger$ & 779{,}328 & 779{,}328 (779{,}328) & 0 & 100.0\% \\
+\bottomrule
+\end{tabular}

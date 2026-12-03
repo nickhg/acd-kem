@@ -1,0 +1,6 @@
+logB=200 g=13.0: n=3943 std(r)/2^rho=0.990  E q^2/Q^2=0.327 (uniform 1/3)  dp=+0.354
+   rms(q0 r_i - q_i r0)/(Q 2^rho) = 0.839 (full r), 0.839 (noise part only);  GGM uniform 0.471, matched sqrt(2/3) = 0.816;  bits above GGM: +0.83
+logB=400 g=13.5: n=3962 std(r)/2^rho=0.987  E q^2/Q^2=0.332 (uniform 1/3)  dp=-0.196
+   rms(q0 r_i - q_i r0)/(Q 2^rho) = 0.765 (full r), 0.765 (noise part only);  GGM uniform 0.471, matched sqrt(2/3) = 0.816;  bits above GGM: +0.70
+logB=300 g=20.0: n=4000 std(r)/2^rho=1.004  E q^2/Q^2=0.330 (uniform 1/3)  dp=+0.397
+   rms(q0 r_i - q_i r0)/(Q 2^rho) = 0.738 (full r), 0.738 (noise part only);  GGM uniform 0.471, matched sqrt(2/3) = 0.816;  bits above GGM: +0.65

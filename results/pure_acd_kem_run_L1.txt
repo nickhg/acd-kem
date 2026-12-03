@@ -1,0 +1,3 @@
+L1 xi=0  (s=  0) L=5 mu=5 k=5020 gamma=29972 | pk=96,082 B ct=96,997 B | keygen 0.30s expand 0.06s encaps 0.16s decaps 0.16s | fails 0/3 | KAT H(pk)=cb4cd641f96b4d21 H(ct)=eaa5da87d6b532c7 K=98cf5898e1062a55
+L1 xi=rd (s= 15) L=5 mu=5 k=5020 gamma=29972 | pk=105,498 B ct=96,997 B | keygen 0.71s expand 0.06s encaps 0.16s decaps 0.16s | fails 0/3 | KAT H(pk)=8fc9d693e0206f6c H(ct)=df688d0c7589357e K=94646afb79ae5c5b
+L1 xi=lam(s=128) L=6 mu=5 k=4668 gamma=32470 | pk=164,654 B ct=105,115 B | keygen 0.82s expand 0.06s encaps 0.17s decaps 0.17s | fails 0/3 | KAT H(pk)=0cdca867be550798 H(ct)=6e32c8997c1ad48e K=4f3923f3154d3e1e

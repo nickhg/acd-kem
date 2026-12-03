@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{GACD KEM (this work, C)} & \multicolumn{2}{c}{FrodoKEM (A regenerated per call)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+level & pk cached & from wire pk & from wire pk, AES & keygen & AES & SHAKE \\
+\midrule
+L1 & 6.1 & 74 & 40 & 119 & 0.26 & 0.78 \\
+L3 & 15.2 & 174 & 94 & 304 & 0.48 & 1.99 \\
+L5 & 30.1 & 383 & 198 & 567 & 0.75 & 3.36 \\
+\bottomrule
+\end{tabular}
