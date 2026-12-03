@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the challenge instances, please cite the paper."
-title: "acd-kem: code, parameters, test vectors and challenges for 'Approximate Common Divisors and Learning with Errors: The Price of Integrality'"
+title: "acd-kem: code, parameters, test vectors and challenges for 'Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality'"
 version: 0.3.1
 date-released: 2026-12-03
 license: MIT
@@ -23,7 +23,7 @@ keywords:
   - lattice cryptanalysis
 preferred-citation:
   type: article
-  title: "Approximate Common Divisors and Learning with Errors: The Price of Integrality"
+  title: "Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality"
   authors:
     - family-names: Howgrave-Graham
       given-names: Nick

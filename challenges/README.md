@@ -1,6 +1,6 @@
 # Approximate-GCD challenges (v0)
 
-Search-GACD instances accompanying *"Approximate Common Divisors and Learning with Errors: The Price of Integrality"*.
+Search-GACD instances accompanying *"Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality"*.
 They exist to invite cryptanalysis of the small-gap, large-γ/η regime the paper's parameters use, which has not been studied by others.
 
 ## Problem

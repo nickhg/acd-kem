@@ -4,7 +4,7 @@
 
 Code, parameter scripts, test vectors and challenge instances for
 
-> Nick Howgrave-Graham, *Approximate Common Divisors and Learning with Errors: The Price of Integrality* (2026).
+> Nick Howgrave-Graham, *Approximate Common Divisors and Learning with Errors: The Cost and Benefit of Integrality* (2026).
 
 The paper compares the general approximate-common-divisor problem (GACD) with LWE:
 the best known lattice attacks on the two cost the same per unit of lattice volume; with a rational divisor the two problems are polynomially
