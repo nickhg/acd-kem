@@ -131,8 +131,8 @@ times FrodoKEM, is aimed at that, and the present hypotheses of~\cite{Anth26,GHH
 (partial ACD) the converse goes through with noise near smoothing (Remark~\ref{rem:pacd}); (iii) no known algorithm, classical or quantum, exploits structure
 specific to these instances (Section~\ref{sec:redteam}). None of this is independence in an absolute sense.
 
-\paragraph{What the bet is.} Within lattice cryptanalysis GACD offers no protection: its best attacks are lattice reduction, at the same cost per unit
-volume as LWE's (Proposition~\ref{prop:sda}). What it bets against is an attack on the structure of LWE itself (a linear relation over many secret
+\paragraph{Assumption diversity.} Within lattice cryptanalysis GACD offers no protection: its best attacks are lattice reduction, at the same cost per unit
+volume as LWE's (Proposition~\ref{prop:sda}). What it hedges against is an attack on the structure of LWE itself (a linear relation over many secret
 coordinates modulo a public modulus) strong enough to break large-noise, large-modulus LWE too, but with no handle on a single hidden integer whose only
 public multiples are noisy. We cannot name such an attack. The known LWE-specific methods are already avoided by large-$\sigma$ LWE, and the
 combinatorial and BKW-style methods have GACD analogues (Remark~\ref{rem:ss}, Section~\ref{sec:redteam}), so this is insurance against the unknown, and we
@@ -887,7 +887,7 @@ cryptanalysis, against which the recent quasi-polynomial distinguisher and heuri
 at deployed parameters. GACD has been studied for over fifteen years in the FHE setting, but not in our small-gap regime. McEliece's cost is the opposite
 of ours: a public key of $261$\,KB and tiny ciphertexts.
 
-\paragraph{Positioning.} \emph{History:} AGCD has been studied since 2001 and is not a bespoke assumption (Remark~\ref{rem:hist}). This paper is about the integer case, which no known reduction ties to LWE at our parameters. \emph{Independence:} a separate bet against attacks on LWE's structure, not against lattice reduction (Section~\ref{sec:intro}, ``What the bet is''). \emph{Conservatism:} proved and heuristic
+\paragraph{Positioning.} \emph{History:} AGCD has been studied since 2001 and is not a bespoke assumption (Remark~\ref{rem:hist}). This paper is about the integer case, which no known reduction ties to LWE at our parameters. \emph{Independence:} a separate hedge against attacks on LWE's structure, not against lattice reduction (Section~\ref{sec:intro}, ``Assumption diversity''). \emph{Conservatism:} proved and heuristic
 parameter sets are kept separate throughout. \emph{Transparency:} the bandwidth premium for this diversification is quantified. Should a future process
 seek assumption-diverse key establishment, these parameters and challenges are intended as a starting point.
 
