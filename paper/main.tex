@@ -131,17 +131,18 @@ times FrodoKEM, is aimed at that, and the present hypotheses of~\cite{Anth26,GHH
 (partial ACD) the converse goes through with noise near smoothing (Remark~\ref{rem:pacd}); (iii) no known algorithm, classical or quantum, exploits structure
 specific to these instances (Section~\ref{sec:redteam}). None of this is independence in an absolute sense.
 
-\paragraph{Assumption diversity.} Within lattice cryptanalysis GACD offers no protection: its best attacks are lattice reduction, at the same cost per unit
-volume as LWE's (Proposition~\ref{prop:sda}). What it hedges against is an attack on the structure of LWE itself (a linear relation over many secret
-coordinates modulo a public modulus) strong enough to break large-noise, large-modulus LWE too, but with no handle on a single hidden integer whose only
-public multiples are noisy. We cannot name such an attack. The known LWE-specific methods are already avoided by large-$\sigma$ LWE, and the
-combinatorial and BKW-style methods have GACD analogues (Remark~\ref{rem:ss}, Section~\ref{sec:redteam}), so this is insurance against the unknown, and we
-claim no more. The absence of a reduction from GACD to LWE (Section~\ref{sec:lwered}) is not evidence of hardness: it is the ordinary situation between
-two distinct problems, and it holds only at small noise, since for $\rho\gtrsim\gamma-\eta$ the converse reaches LWE. Nor is GACD better grounded than
-LWE. LWE has a worst-case reduction (not binding at deployed parameters, but present); small-noise GACD has none, and the standard route is closed
-because $p$ cannot be re-randomised (Remark~\ref{rem:wc} is worst case over samples, not over secrets). The distinction is also narrower than that
-between codes and lattices, since GACD and LWE fall to the same lattice reduction, and our small-gap regime, unlike large-gap ACD, has no
-cryptanalytic record yet (Section~\ref{sec:redteam}). The level-1 challenge of Section~\ref{sec:impl} is meant to begin one.
+\paragraph{Assumption diversity.} GACD's hardness has a different shape from LWE's. Its secret is a single hidden integer whose only public multiples
+are noisy, not a linear relation over many secret coordinates modulo a public modulus, and at our parameters no reduction connects the two problems in
+either direction (Section~\ref{sec:lwered}). An attack on the structure of LWE itself, strong enough to break large-noise, large-modulus LWE, would
+therefore have no evident handle on GACD. That is the hedge, and its scope should be clear. It does not extend to lattice reduction: GACD's best attacks
+are lattice reduction, at the same cost per unit volume as LWE's (Proposition~\ref{prop:sda}). We cannot name an attack of the kind it guards against,
+since the known LWE-specific methods are already avoided by large-$\sigma$ LWE and the combinatorial and BKW-style methods have GACD analogues
+(Remark~\ref{rem:ss}, Section~\ref{sec:redteam}). The absence of a reduction is not itself evidence of hardness, and it holds only at small noise (for
+$\rho\gtrsim\gamma-\eta$ the converse reaches LWE). Nor does GACD have LWE's worst-case grounding, since $p$ cannot be re-randomised
+(Remark~\ref{rem:wc}). But insurance is worth pricing before it is needed. Recent breaks of post-quantum candidates exploited structure
+(Section~\ref{sec:redteam}), and GACD keeps lattice reduction as its best known attack while shedding the structure that LWE carries. The problem has
+been studied since 2001; our small-gap regime has not, and the level-1 challenge of Section~\ref{sec:impl} invites exactly the cryptanalysis that would
+build that record.
 
 The proof needs the decisional problem while our parameters are sized against search attacks;
 Section~\ref{sec:sec} explains why we think this gap is small.
