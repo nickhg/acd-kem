@@ -147,7 +147,7 @@ build that record.
 The proof needs the decisional problem while our parameters are sized against search attacks;
 Section~\ref{sec:sec} explains why we think this gap is small.
 
-\paragraph{Why not LWE with larger noise?} The algorithms of~\cite{GHH26} are subexponential only for polylogarithmic coefficient scales: their exponent is
+\paragraph{Why not just LWE with larger noise?} The algorithms of~\cite{GHH26} are subexponential only for polylogarithmic coefficient scales: their exponent is
 $(\frac12+o(1))n/D$ with $D=\ln(\ln(q/\sqrt n)/(1+\ln U))$, and FrodoKEM's $\sigma\le2.8$ is in that family. A large modulus alone does not escape it:
 with a small secret, modulus switching maps the instance to a small-modulus one with error $\approx\sqrt{n/12}\,\sigma_s$. Secret and error both of
 width $\sigma\gtrsim\sqrt n$ (as in Regev's original parameters) keep $D$ bounded, which puts such parameters outside the theorem of~\cite{GHH26}, and
