@@ -55,17 +55,16 @@ In the approximate common divisor (ACD) problem~\cite{HG01} one is given many $x
 attacked by the same lattice reduction, and with a rational divisor they are polynomially equivalent; Remark~\ref{rem:hist} gives the history. Are they the
 same problem, and what does it cost to use the one that is not LWE?
 
-\paragraph{Three results.}
-(i)~\emph{Benefit.} ACD with a rational divisor is polynomially equivalent to LWE (given enough samples), assembled from~\cite{Reg03,Reg10,CS15,BLPRS13}
-(Proposition~\ref{prop:racd}, Figure~\ref{fig:redmap}). For integer divisors, integrality blocks the reduction from LWE and the noisy public multiple blocks
-the converse; partial ACD, with an exact multiple and Gaussian noise, reduces to LWE (Remark~\ref{rem:pacd}). Small-noise GACD is not known to reduce to
-LWE in either direction.
-(ii)~\emph{Limits.} The SDA attack on GACD and the primal attack on LWE have the same closed form under the 2016 estimate, with $\gamma-\rho$ in the role of
-$n\log_2q$: the same cost per unit of lattice volume (Proposition~\ref{prop:sda}, Section~\ref{sec:hard}), so the hedge is not against lattice reduction; nor
-does GACD have LWE's worst-case grounding.
-(iii)~\emph{Cost.} Sized against FrodoKEM under one cost model, one-dimensional packaging costs about $\ratUncOne\times$; from there, integrality costs $\ratIntFacOne\times$ (our
-scheme) and, alternatively, coverage of the rational scheme by known reductions costs $\ratCovFacOne\times$ (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}). Our integer KEM costs
-ten to twenty-two times FrodoKEM (Section~\ref{sec:params}).
+We ask whether ACD can hedge against a structural break of LWE, and at what cost. The \emph{benefit} rests on the reductions. With a rational
+divisor, ACD is polynomially equivalent to LWE given enough samples (Proposition~\ref{prop:racd}, Figure~\ref{fig:redmap}, assembled
+from~\cite{Reg03,Reg10,CS15,BLPRS13}). For integer divisors two obstructions appear: integrality blocks the reduction from LWE, and the noisy public
+multiple blocks the converse (with an exact multiple and Gaussian noise, partial ACD does reduce to LWE; Remark~\ref{rem:pacd}). So small-noise GACD is
+not known to reduce to LWE in either direction. The \emph{limits} come from the attacks. The SDA attack on GACD and the primal attack on LWE have the
+same closed form under the 2016 estimate, with $\gamma-\rho$ in the role of $n\log_2q$ (Proposition~\ref{prop:sda}). The hedge is therefore against
+LWE's structure, not against lattice reduction, and GACD also lacks LWE's worst-case grounding. The \emph{cost} we measure directly. Against FrodoKEM,
+one-dimensional packaging costs about $\ratUncOne\times$; from there, integrality costs $\ratIntFacOne\times$ (our scheme) or, alternatively, LWE
+coverage of the rational scheme costs $\ratCovFacOne\times$ (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}). Our integer KEM costs ten to
+twenty-two times FrodoKEM (Section~\ref{sec:params}).
 
 \paragraph{Why price diversity.} The deployed or standardised post-quantum KEMs rest on LWE variants (Module-LWE, plain LWE in FrodoKEM) and on
 structured codes (Classic McEliece, HQC). Assumption diversity is a standing reason to look further: crypto agility needs independent assumptions to move
@@ -190,8 +189,8 @@ Sized under our cost model, Cheon--Stehl\'e's scheme needs $\xCSOne\times$/$\xCS
 \item A C and Python implementation with dudect tests, toy lattice validations and challenge instances, including a level-1 public key of the
   scheme itself: recover $p$ (Section~\ref{sec:impl}).
 \end{itemize}
-\paragraph{Roadmap.} Result~(i) is Sections~\ref{sec:lwered} and~\ref{sec:rational} (Figure~\ref{fig:redmap}, Proposition~\ref{prop:racd},
-Remark~\ref{rem:pacd}); result~(ii) is Section~\ref{sec:hard} (Proposition~\ref{prop:sda}); result~(iii) is Sections~\ref{sec:params} and~\ref{sec:rational}
+\paragraph{Roadmap.} The benefit is argued in Sections~\ref{sec:lwered} and~\ref{sec:rational} (Figure~\ref{fig:redmap}, Proposition~\ref{prop:racd},
+Remark~\ref{rem:pacd}), the limits in Section~\ref{sec:hard} (Proposition~\ref{prop:sda}), and the cost in Sections~\ref{sec:params} and~\ref{sec:rational}
 (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}), with Sections~\ref{sec:why} and~\ref{sec:frodo} on why FrodoKEM packages LWE more cheaply. Sections~\ref{sec:scheme}
 and~\ref{sec:sec} give the KEM and its security, and Section~\ref{sec:impl} the implementation and challenges.
 
@@ -865,11 +864,11 @@ $\rho=\text{bits}$, $g=20$, $\gamma=\gamma_{\min}(g,\beta)$, $3\lceil\gamma/g\rc
 instances, generation and verification scripts are at \url{https://github.com/nickhg/acd-kem}.
 
 \section{Conclusion and open problems}\label{sec:concl}
-Three results. (i)~Benefit: ACD with a rational divisor is polynomially equivalent to LWE given enough samples (Proposition~\ref{prop:racd}). Integrality
+In summary, the \emph{benefit}: ACD with a rational divisor is polynomially equivalent to LWE given enough samples (Proposition~\ref{prop:racd}). Integrality
 blocks the reduction from LWE and the noisy public multiple blocks the converse, and at our parameters no reduction ties small-noise GACD to LWE in
 either direction; nor does any known algorithm, classical or quantum, exploit structure specific to these instances (Figure~\ref{fig:redmap},
-Section~\ref{sec:redteam}). (ii)~Limits: GACD and LWE are attacked by the same lattice reduction at the same cost per unit of volume
-(Proposition~\ref{prop:sda}), and GACD lacks LWE's worst-case grounding; none of this is independence in an absolute sense. (iii)~Cost: one-dimensional packaging costs about $\ratUncOne\times$ FrodoKEM; from there, integrality costs $\ratIntFacOne\times$ through the $\lambda$-bit noise
+Section~\ref{sec:redteam}). The \emph{limits}: GACD and LWE are attacked by the same lattice reduction at the same cost per unit of volume
+(Proposition~\ref{prop:sda}), and GACD lacks LWE's worst-case grounding; none of this is independence in an absolute sense. The \emph{cost}: one-dimensional packaging costs about $\ratUncOne\times$ FrodoKEM; from there, integrality costs $\ratIntFacOne\times$ through the $\lambda$-bit noise
 floor (our scheme) and, alternatively, LWE coverage of the rational scheme costs $\ratCovFacOne\times$ (Table~\ref{tab:decomp});
 our integer KEM costs ten to twenty-two times FrodoKEM's bandwidth. IND-CPA is proved in the ROM from decisional AGCD (Theorem~\ref{thm:P}); IND-CCA in the QROM follows via~\cite{BHHHP19},
 with the injectivity it needs proved (Lemma~\ref{lem:inj}, Theorem~\ref{thm:cca}). For the proved parameter sets nothing in the security statement is heuristic beyond the
