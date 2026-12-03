@@ -561,6 +561,13 @@ Table~\ref{tab:params} gives the balanced sets. For comparison, a Gaussian-tail 
 $\pkQOne$\,KB and the ct is $\ctQOne$\,KB ($\xQOne\times$; $\xQThree\times$ and $\xQFive\times$ at levels 3, 5). Comparators (level 1): FrodoKEM-640
 9,616/9,720 bytes (ephemeral; salted ct 9,752)~\cite{Frodo25}, HQC-1 2,241/4,433~\cite{HQC26}, Classic McEliece-348864 261,120/96~\cite{CM22}.
 
+\paragraph{Classic McEliece.} The established alternative to LWE is code-based, with a far longer record: nearly five decades of failed
+cryptanalysis, against which the recent quasi-polynomial distinguisher and heuristic subexponential key recovery~\cite{GIJS26,BLRT26} remain
+impractical at deployed parameters. GACD is not a substitute for it but a different kind of diversity: it stays within lattice cryptanalysis while
+leaving LWE's structure (Section~\ref{sec:intro}). Its cost profile is the opposite of McEliece's, which pays once for a 261\,KB public key and then sends
+96-byte ciphertexts, where our level-1 scheme has a $\pkHeurOne$\,KB public key and $\ctHeurOne$\,KB ciphertexts. The ACD problem has been studied since
+2001, and as an FHE assumption since 2010, but our small-gap regime has not.
+
 \paragraph{Static keys.} When the pk is fetched once, the ciphertext is the per-message cost. A truncated ciphertext integer costs $\gamma-\rho$
 bits, and SDA fixes $\gamma-\rho\ge\Gamma(g)$, so raising $\rho$ buys nothing: the only levers are fewer, wider chunks (larger $\mu$, hence larger $g$)
 and smaller coefficients. The ct floor is $\floorCtOne$/$\floorCtThree$/$\floorCtFive$\,KB, reached at a pk of $\kneePkOne$/$\kneePkThree$/$\kneePkFive$\,MB;
@@ -877,11 +884,6 @@ Whether the price is worth paying depends on how much weight one gives to a stru
 name such an attack, and GACD lacks LWE's worst-case grounding. But recent breaks of post-quantum candidates have come from structure, and crypto
 agility needs alternatives whose cost is known before they are needed. The small-gap regime that makes this KEM practical has not been studied; the
 level-1 challenge of Section~\ref{sec:impl} is a public key of the scheme itself, and we invite readers to recover $p$.
-
-\paragraph{Classic McEliece.} Its confidence record is far longer than GACD's: nearly five decades of failed
-cryptanalysis, against which the recent quasi-polynomial distinguisher and heuristic subexponential key recovery~\cite{GIJS26,BLRT26} remain impractical
-at deployed parameters. GACD has been studied for over fifteen years in the FHE setting, but not in our small-gap regime. McEliece's cost is the opposite
-of ours: a public key of $261$\,KB and tiny ciphertexts.
 
 \paragraph{Open problems.}
 \begin{enumerate}
