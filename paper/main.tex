@@ -5,6 +5,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,array,xcolor,graphicx,tikz}
 \usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{placeins}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
@@ -64,7 +65,8 @@ from~\cite{Reg03,Reg10,CS15,BLPRS13}). For integer divisors two obstructions app
 multiple blocks the converse (with an exact multiple and Gaussian noise, partial ACD does reduce to LWE; Remark~\ref{rem:pacd}). So small-noise GACD is
 not known to reduce to LWE in either direction. The hedge does not extend to lattice reduction itself. The SDA attack on GACD and the primal attack on
 LWE have the same closed form under the 2016 estimate, with $\gamma-\rho$ in the role of $n\log_2q$ (Proposition~\ref{prop:sda}), so generic progress in
-BKZ or sieving would hit both. GACD also lacks LWE's worst-case grounding. As for the cost, against FrodoKEM one-dimensional packaging costs about
+BKZ or sieving would hit both. GACD also lacks LWE's worst-case grounding. As for the cost, against FrodoKEM one-dimensional packaging (the public-key and ciphertext bandwidth of a concrete construction at a given
+security level, under our cost model) costs about
 $\ratUncOne\times$; from there, integrality costs $\ratIntFacOne\times$ (our scheme), or alternatively LWE coverage of the rational scheme costs
 $\ratCovFacOne\times$ (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}). Our integer KEM costs ten to twenty-two times FrodoKEM (Section~\ref{sec:params}).
 
@@ -74,12 +76,13 @@ to, priced in advance. Recent results sharpen this. In November 2026 a quasi-pol
 related problems on module lattices of polylogarithmic rank over power-of-two cyclotomic rings, the setting of ML-KEM and ML-DSA~\cite{Anth26}; it is
 galactic, does not treat plain LWE, and covers search Module-LWE with noise ratio $\sigma/q$ below about $n^{-1/2}$~\cite[Overview, Limitations]{Anth26}, as
 well as NTRU lattices with a key of norm below $\sqrt q$~\cite[Cor.~13.8]{Anth26}. Independently, Gao, Han and Hu give provable \emph{classical}
-subexponential algorithms, time $2^{(1/2+o(1))n/\ln\ln n}$, for growing parameter families of all seven NIST third-round lattice candidates with polynomial
-moduli and polylogarithmic coefficient scales~\cite{GHH26}; by the authors' own statement they do not reduce the concrete security of the specified
-parameter sets (their formal leading term at FrodoKEM-640's parameters is $2^{511}$~\cite[Table~3]{GHH26}). In July 2026 HAWK was withdrawn from NIST's
-additional-signature process after an AI-assisted key-recovery attack roughly halved the BKZ block size needed~\cite{HAWK26,AnthHAWK26}, and Classic
-McEliece's parameter regime now has a classical quasi-polynomial distinguisher~\cite{GIJS26} and a heuristic subexponential key recovery~\cite{BLRT26}.
-None of these is practical at deployed parameters. They sort into three levels of diversification, each with its own hedge:
+subexponential algorithms for growing parameter families associated with all seven NIST third-round lattice candidates~\cite{GHH26}: time
+$2^{(1/2+o(1))n/\ln\ln n}$ for the Kyber/ML-KEM, FrodoKEM, SABER, NTRU LPRime and Dilithium/ML-DSA families with polynomial moduli and polylogarithmic
+coefficient scales, and $2^{O(n/\ln\ln n)}$ for NTRU-type keys; by the authors' own statement they do not reduce the concrete security of the specified
+parameter sets (their formal leading term at FrodoKEM-640's parameters is $2^{511}$~\cite[Table~3]{GHH26}). Classic McEliece's parameter regime now has a classical quasi-polynomial
+distinguisher~\cite{GIJS26} and a heuristic subexponential key recovery~\cite{BLRT26}. These asymptotic results are not practical at deployed parameters.
+One structural attack was concrete: in July 2026 HAWK was withdrawn from NIST's additional-signature process after an AI-assisted key-recovery attack
+roughly halved the BKZ block size needed~\cite{HAWK26,AnthHAWK26}. They sort into three levels of diversification, each with its own hedge:
 \begin{itemize}
 \item ring and module structure~\cite{Anth26} (and lattice-isomorphism structure, as in the attack on HAWK) $\to$ plain LWE, which FrodoKEM already
   provides ($1\times$);
@@ -178,7 +181,7 @@ Sized under our cost model, Cheon--Stehl\'e's scheme needs $\xCSOne\times$/$\xCS
   secret-dependent key-generation condition of DGHV-style schemes, so that IND-CPA rests on plain decisional AGCD (Theorem~\ref{thm:P}); with IND-CCA
   in the QROM and the injectivity it needs proved (Lemma~\ref{lem:inj}, Theorem~\ref{thm:cca}).
 \end{itemize}
-Supporting this: a proved decryption-failure bound and parameters at levels 1/3/5, about three times smaller than Cheon--Stehl\'e's scheme under the same
+The remaining results support these contributions: a proved decryption-failure bound and parameters at levels 1/3/5, about three times smaller than Cheon--Stehl\'e's scheme under the same
 cost model, including static-key sets whose ciphertext floor is $\floorCtOne/\floorCtThree/\floorCtFive$\,KB (Sections~\ref{sec:scheme}--\ref{sec:params});
 the cost of covering our scheme from LWE, a further $\ratIntCovRatio\times$ (Section~\ref{sec:rational}); why FrodoKEM packages LWE more cheaply, and
 FrodoKEM pushed through the reduction (Sections~\ref{sec:why} and~\ref{sec:frodo}); a red-team pass over quantum, combinatorial and regime-specific
@@ -283,7 +286,7 @@ of index $q_0$, which a random short vector does with probability about $2^{-(\g
 (Section~\ref{sec:sda}). This is an argument rather than a proof, and we list better distinguishers as an open problem in Section~\ref{sec:concl}.
 No search-to-decision argument is known for our scheme: DGHV's reduction needs a ciphertext encoding in which halving the
 residue modulo $p$, a shift by $p/2$, moves between valid encodings, which holds for sample-based encodings with an odd quotient but not for our
-constant $A$ (below). Removing the odd-quotient condition costs that hook.
+constant $A$ (below). Removing the odd-quotient condition removes the step that reduction relies on.
 
 \begin{theorem}[IND-CPA from decisional AGCD]\label{thm:P}
 Let $\mathcal A$ break IND-CPA of Enc$_{\mathrm{CPA}}$ (with $s=\lambda+\lceil\log_2(k+1)\rceil+2+\lceil\log_2(2c_{x_0})\rceil$) with advantage $\varepsilon$
@@ -414,8 +417,13 @@ $\|t\|\approx0.47\sqrt d\,2^{\gamma-g}$~\cite[Lemma~1]{GGM16}. Optimising $d$ in
 Under the 2016 estimate, SDA needs BKZ-$\beta$ with $\beta\ge\beta^*$ iff $\gamma\ge\gamma_{\min}(g,\rho)=\rho+1+x^2/(4\ld_{\beta^*})$ with
 $x=g+2\beta^*\ld_{\beta^*}-\tfrac12\log_2\beta^*+1.09$, provided $\beta^*\le d^*\le m$, where $d^*=x/(2\ld)$ is the optimal dimension and $m$ the number of published samples.
 \end{proposition}
-\noindent At our parameters $d^*$ is $\dStarFracLo$--$\dStarFracHi$ of the published $m$ (Section~\ref{sec:sec}), so the sample constraint is slack. This is the
-precise form of ``the same cost per unit of lattice volume'': $\gamma-\rho-1$ plays the role of $n\log_2q$, and $g$ that of $\log_2(q/\sigma)$.
+\noindent The same derivation for the LWE primal attack ($m$ free) gives the second threshold below; side by side, with
+$C_\beta=2\beta\ld_\beta-\tfrac12\log_2\beta$,
+\[ \text{GACD:}\quad \gamma-\rho-1=\frac{(g+C_\beta+1.09)^2}{4\ld_\beta},\qquad\qquad \text{LWE:}\quad n\log_2q=\frac{(g+C_\beta)^2}{4\ld_\beta}. \]
+The two optimised thresholds have the same form. The $+1.09$ is GACD's target constant under the noise-\emph{bound} convention for $g$; it falls to
+$+0.29$ when $g$ is measured by standard deviation, as for LWE (Table~\ref{tab:lweacd}). This is the precise form of ``the same cost per unit of lattice
+volume'': $\gamma-\rho-1$ plays the role of $n\log_2q$, and $g$ that of $\log_2(q/\sigma)$. At our parameters $d^*$ is $\dStarFracLo$--$\dStarFracHi$ of the
+published $m$ (Section~\ref{sec:sec}), so the sample constraint is slack.
 \paragraph{Why the costs match.} GACD is a one-dimensional relative of LWE. Writing $a_i=x_i/x_0$ and $s=x_0/p$, we have $a_is=x_i/p=q_i+r_i/p$, so
 \[ a_i\,s\equiv\frac{r_i}{p}\pmod 1,\qquad \Bigl|\frac{r_i}{p}\Bigr|<2^{1-g}: \]
 one-dimensional, homogeneous LWE over the torus, with a single secret $s$ of about $\gamma-\eta$ bits, errors of rate $2^{-g}$ that are independent up to
@@ -425,13 +433,13 @@ primal attack on this relation (its lattice uses $q_0$, the integer nearest to $
 trades $n\log_2q$ for the bit length of a one-dimensional modulus while keeping the error rate, which is why $\gamma-\rho$ plays the role of $n\log_2q$
 and $g$ that of $\log_2(q/\sigma)$. In the large-noise regime Cheon and Stehl\'e make this a theorem, with reductions in both directions between AGCD and one-dimensional
 LWE~\cite[Thm.~1, App.~B]{CS15}; at our parameters it is the heuristic behind Proposition~\ref{prop:sda}. What GACD lacks is LWE's high-dimensional small secret.
-The $\rho+1$ comes from the lattice volume and does not cancel: dropping the low $\rho$ bits of every sample gives an instance with
+
+\paragraph{Numerical validation.} The $\rho+1$ comes from the lattice volume and does not cancel: dropping the low $\rho$ bits of every sample gives an instance with
 $\gamma-\rho$ and gap $g$, and GGM's necessary dimension $(\gamma-\rho)/(\eta-\rho)$ has the same form. The formula matches a numerical
 minimisation over $d$ exactly. As an independent check we evaluated the same lattice with the lattice-estimator's $\delta(\beta)$ and GSA profile
 (its \texttt{GSA} simulator, $q=x_0$, one scaled vector, homogeneous): for every parameter set of Table~\ref{tab:params} the minimal $\beta$ agrees
 with ours exactly ($487/708/931\ge\beta^*$ at levels 1/3/5; \texttt{results/sda\_estimator\_check.csv}). Retaining the $\rho+1$ term is essential to this agreement and to the ciphertext lower bounds of Section~\ref{sec:params}. (The estimator's Z-shape simulator does not apply: at the optimal $d$ the GSA's first norm stays
-below $q$. Its CN11 simulator cannot be used because the basis spans $2^{2\gamma}$, beyond double precision.) The same derivation for the LWE primal attack ($m$ free) gives
-$n\log_2q=(g+2\beta\ld-\tfrac12\log_2\beta)^2/(4\ld)$ with $g=\log_2(q/\sigma)$, which reproduces FrodoKEM's actual $n\log_2 q$ to
+below $q$. Its CN11 simulator cannot be used because the basis spans $2^{2\gamma}$, beyond double precision.) The LWE threshold above, with $g=\log_2(q/\sigma)$, reproduces FrodoKEM's actual $n\log_2 q$ to
 within $1\%$ (Table~\ref{tab:lweacd}). The Micciancio--Regev and Lindner--Peikert distinguishing-attack heuristic has the same leading term
 $n\log_2 q\approx(g+c)^2/(4\ld)$ with $c=\log_2 1.5\approx0.58$~\cite[\S5.4, eqs.~(10)--(11)]{MR09} and
 $c\in\{0.08,0.58,1.08\}$ for advantage $2^{-32},2^{-64},2^{-128}$~\cite[\S5]{LP11}.
@@ -539,8 +547,7 @@ would be close to $\lambda$ at level~5. That bound allows $\eta$ iterations; noi
 $\ge2^{(\gamma-\eta)/(2g)}=2^{\bkwNoiseOne}/2^{\bkwNoiseThree}/2^{\bkwNoiseFive}$. The small gap that makes $\gamma$ large also defeats BKW.
 
 \noindent\emph{Noise search.} The $\Ot(2^{\rho/2})$ algorithms of Chen--Nguyen~\cite{CN12}, Lee--Seo~\cite{LS14} and the CRT variant~\cite{CCK19} need an exact
-multiple of $p$ (PACD, or CLT13's public $\prod p_i$), which we never publish; for GACD the best is CNT's $\Ot(2^\rho)$. If a $2^{\rho/2}$ GACD algorithm
-appeared, $\rho=2\lambda$ would absorb it: at fixed $g$, $\gamma$ grows by $\approx\lambda$ (SDA fixes $\gamma-\rho$); re-optimised (Section~\ref{sec:params}), the pk grows by
+multiple of $p$ (PACD, or CLT13's public $\prod p_i$), which we never publish; for GACD the best is CNT's $\Ot(2^\rho)$. If a GACD algorithm of cost $2^{\rho/2}$ were found, $\rho=2\lambda$ would absorb it: at fixed $g$, $\gamma$ grows by $\approx\lambda$ (SDA fixes $\gamma-\rho$); re-optimised (Section~\ref{sec:params}), the pk grows by
 $\pkQGrowLo$--$\pkQGrowHi\%$ and the ciphertext by $\ctQGrowLo$--$\ctQGrowHi\%$.
 
 \noindent\emph{Additional attacks.} AIOL~\cite{AIOL23} is an LLL-only orthogonal-lattice algorithm with success condition $(\eta-\rho)^2\ge1.2(\gamma+\rho)$, far from our
@@ -592,6 +599,7 @@ theoretical connection between LWE and subset sum is known~\cite{LPS10}. However
 $\Z_{x_0}$ \emph{is} LWE with dimension $k-1$, $k$ samples, modulus $x_0\approx2^\gamma$ and ternary error: an extreme, worst-case-unsupported LWE
 instance. For a scheme meant to avoid LWE's high-dimensional structure we keep E off the main track.
 
+\FloatBarrier
 \section{What the LWE reduction covers}\label{sec:lwered}
 We write $\mathsf A\le\mathsf B$ when $\mathsf A$ reduces to $\mathsf B$: a solver for $\mathsf B$ gives a solver for $\mathsf A$, so $\mathsf B$ is at least as
 hard as $\mathsf A$. Figure~\ref{fig:redmap} draws every such relation used in this paper, with an arrow from $\mathsf A$ to $\mathsf B$ and its loss; Table~\ref{tab:redmap}
@@ -775,20 +783,23 @@ $\ratUncRange\times$ (the rational scheme without any reduction; heuristic compr
 $\rho\ge\lambda$ that noise search forces on an integer divisor and the noisy $x_0$'s $Qr_0$ term; with proved compression, which both schemes pay,
 $\ratIntFacProvRange\times$. Alternatively, LWE coverage of the rational scheme costs $\ratCovFacRange\times$, through the reduction losses. The integer scheme pays for diversity in size;
 the rational scheme pays about the same for its proof (the two factors are close at level~1 by coincidence, and with proved compression the integer
-scheme is the cheaper of the two). What the integer setting buys is the reductions: integrality blocks the forward reduction, and the absence of an
-exact multiple blocks the converse. GACD has both properties, rational ACD neither, partial ACD one. Covering the integer scheme from LWE costs a further
+scheme is the cheaper of the two). The potential benefit of the integer setting lies in where the known reductions stop: integrality obstructs the forward
+reduction, and the absence of an exact public multiple obstructs the converse. GACD has both properties, rational ACD neither, partial ACD one. Covering the integer scheme from LWE costs a further
 factor of $\ratIntCovRatio$ (Table~\ref{tab:rational}, last column), and at our parameters no reduction reaches it in either direction. That is the assumption
 diversity this paper is about. Structure cuts both ways: the exact multiple that allows the converse is also what exposes partial ACD to
-attack~\cite{HG01} and to factoring (classically by ECM at our sizes, an $\eta\approx151$-bit factor, and by Shor), which is why we never publish one (Section~\ref{sec:prelim}); in the rational scheme $X$ is prime
-and there is nothing to factor. As far as anyone knows rational ACD is no easier to attack than GACD; it is only provably no harder than LWE
+attack~\cite{HG01} and to factoring (classically by ECM at our sizes, an $\eta\approx151$-bit factor, and by Shor), which is why the construction never publishes one (Section~\ref{sec:prelim}); in the rational scheme $X$ is prime
+and there is nothing to factor. Against the attacks considered here, rational ACD is no easier than GACD; it is only provably no harder than LWE
 (Figure~\ref{fig:redmap}). The rational rows labelled ``proved-length $\xi$'' use the integer scheme's proved compression length; we do not redo the
 compression proof, the FO analysis or the injectivity lemma for the rational scheme.
 \begin{table}[tbp]\centering\small\resizebox{\textwidth}{!}{\input{tab_decomp}}
 \caption{pk+ct relative to FrodoKEM, decomposed: the rational scheme without a reduction (one-dimensional packaging), times the integer noise floor
 and $Qr_0$ term (giving our scheme), or times the reduction losses (giving the LWE-covered rational scheme).}\label{tab:decomp}\end{table}
 
+\FloatBarrier
 \section{Why FrodoKEM packages LWE more cheaply}\label{sec:why}
-Since the best known attacks cost the same per unit of lattice volume (Section~\ref{sec:hard}), the gap is in the packaging. At level 1:
+The comparable attack costs of Section~\ref{sec:hard} do not translate into comparable KEM sizes. We call the difference \emph{packaging}: the bandwidth
+(public key plus ciphertext) needed to turn a hardness assumption into a working KEM at a given estimated security level. Three factors account for
+FrodoKEM's advantage at level~1:
 \begin{enumerate}
 \item \textbf{Noise floor.} GACD's secret is one integer, so guessing the noise of a few samples and taking gcds recovers it ($2^\rho$,
   \cite[\S6]{CNT12}): every sample carries $\ge\lambda$ bits of noise and costs $\eta\ge\lambda+g$ bits on the wire. FrodoKEM's 3.5-bit noise
@@ -812,8 +823,8 @@ when few samples pin $L$ down. Efficient packaging drives the construction towar
 lattice-ACD is open.
 
 \section{FrodoKEM through the reduction}\label{sec:frodo}
-Section~\ref{sec:why} argued that LWE's efficiency comes from its high-dimensional secret. Here we test that directly: we run FrodoKEM's instances through
-the reduction and confirm that it produces no attack, so the gap is packaging rather than a missed reduction. Mapping FrodoKEM's LWE instances through~\cite{BLPRS13} and Cheon--Stehl\'e Lemmas 1--3 gives gap $g\le\log_2(q/\sigma)$, $\gamma\approx2n\log_2q$ and
+Section~\ref{sec:why} argued that LWE's efficiency comes from its high-dimensional secret. To see the role of the secret's representation directly, we map FrodoKEM's
+instances into ACD and compare attack costs and sample requirements: the change of representation keeps the hardness but greatly inflates its cost. Mapping FrodoKEM's LWE instances through~\cite{BLPRS13} and Cheon--Stehl\'e Lemmas 1--3 gives gap $g\le\log_2(q/\sigma)$, $\gamma\approx2n\log_2q$ and
 $\eta\approx\rho\approx n\log_2q$ (Lemma~2 additionally makes the attacker guess the one-dimensional secret to relative precision $\approx\alpha$).
 Here $\rho$ is defined by a standard deviation (the mapped noise $\round{Xe/s}$ is Gaussian), so the SDA target constant is $\sqrt{2/3}$ rather than
 GGM's $0.47$; we checked this on actual Lemma~3 output. Lemma~3's $X\ge mB^2$ doubles $\gamma$, but $\rho$ grows with it and SDA depends only on
@@ -838,14 +849,18 @@ goes. Table~\ref{tab:entropy}: the reduction preserves secret entropy exactly (i
 representation about $\mapInflateOne\times$. Native GACD (option P) carries \emph{more} secret entropy than FrodoKEM (about $\entPkRatioOne\times$ in the pk); the excess is the
 noise floor. The P ciphertext is pseudorandom given the pk (by the leftover hash lemma once the samples are uniform), so all of its wire bits are secret.
 
+\FloatBarrier
 \section{Implementation and experiments}\label{sec:impl}
-\paragraph{Reference implementation.} Python with gmpy2 (unoptimised, not constant time): keygen, encapsulation and decapsulation with implicit
+\paragraph{Implementation.} The reference implementation is Python with gmpy2 (unoptimised, not constant time): keygen, encapsulation and decapsulation with implicit
 rejection, CNT seeding in all three $\xi$-modes, KAT hashes. Encapsulation/decapsulation take $\tEncOne$/$\tDecOne$\,s at level 1,
 $\tEncThree$/$\tDecThree$\,s at level 3 and $\tEncFive$/$\tDecFive$\,s at level 5 (option P, $\xi=0$, single-threaded, Chromebook with no other load; \texttt{results/pure\_acd\_kem\_run.txt}); there were no decryption failures. The expanded pk is
-$k\gamma$ bits ($\approx19$\,MB at level 1) and should be streamed. A C/GMP implementation, which reproduces the Python test vectors exactly, takes $\cEncOne$/$\cDecOne$\,ms for encapsulation/decapsulation at level 1, $\cEncThree$/$\cDecThree$\,ms at level 3
+$k\gamma$ bits ($\approx19$\,MB at level 1) and should be streamed. A C/GMP implementation reproduces the Python test vectors exactly. Its cost is the $n_{ct}\times k$ knapsack over
+$\gamma$-bit samples, evaluated as a small-integer matrix product on 15-bit pieces of the samples; each chunk draws its coefficients from its own stream, so
+chunks are independent.
+
+\paragraph{Performance.} The C implementation takes $\cEncOne$/$\cDecOne$\,ms for encapsulation/decapsulation at level 1, $\cEncThree$/$\cDecThree$\,ms at level 3
 and $\cEncFive$/$\cDecFive$\,ms at level 5 (same machine, single-threaded, AVX2 with AVX-VNNI; $\cAvxOne$/$\cAvxThree$/$\cAvxFive$\,ms with AVX2 alone and $\cGmpOne$/$\cGmpThree$/$\cGmpFive$\,ms with portable
-GMP code; public-key expansion $\cExpandOne$/$\cExpandThree$/$\cExpandFive$\,s, once per key). Its cost is the $n_{ct}\times k$ knapsack over $\gamma$-bit samples,
-evaluated as a small-integer matrix product on 15-bit pieces of the samples. Each chunk draws its coefficients from its own stream, so chunks are independent; two threads reduce encapsulation to
+GMP code; public-key expansion $\cExpandOne$/$\cExpandThree$/$\cExpandFive$\,s, once per key); two threads reduce encapsulation to
 $\cOmpOne$/$\cOmpThree$/$\cOmpFive$\,ms. Table~\ref{tab:speed} compares like with like. FrodoKEM's figures (its optimised AVX2 implementation~\cite{Frodo25}, \texttt{c/bench\_frodo.sh}) include
 regenerating its matrix $A$ on every call; we did not measure FrodoKEM with a cached matrix. Our ``pk cached'' column assumes the expanded public key is
 already in memory (static keys); ``from wire pk'' includes expanding it, with $\chi_i$ from SHAKE or, in the AES option (as in FrodoKEM-AES), from
@@ -855,6 +870,13 @@ the random-oracle modelling of $\chi_i$ is a heuristic about AES rather than abo
 each $\chi_i$, so only the accepted attempt expands all samples. A complete ephemeral exchange (key generation, encapsulation from the wire-format key, decapsulation; Table~\ref{tab:ephem}) takes
 $\ephShakeOne$\,ms at level~1 with SHAKE and $\ephAesOne$\,ms with the AES option, against $\ephFrodoAesOne$\,ms for FrodoKEM-AES.
 The scheme therefore suits static or long-lived keys first, as Classic McEliece does.
+
+\paragraph{Side channels.} The C encapsulation and decapsulation are written to run in time independent of secrets and of the decrypted message: fixed-length coefficient streams
+unpacked without branches or rejection, fixed-width arithmetic with GMP's \texttt{mpn\_sec} functions for the reductions modulo $x_{i_0}$ and $p$, and a
+constant-time comparison and selection in the FO step. Fixed-versus-random dudect tests~\cite{RBV17} at level 1 found no leakage evidence for decapsulation
+(which includes the re-encryption; $\dudDecMeas$ measurements, $\max|t|=\dudDecT$) or for the coefficient sampler ($\dudSampMeas$, $\dudSampT$; measured on the previous version, whose sampler is unchanged), while a deliberately
+leaky variant (early-exit comparison) reached $|t|=\dudLeakT$ within $\dudLeakMeas$ measurements. The measurements used \texttt{rdtsc} in a virtual machine, which is noisier than bare metal and less sensitive to small leaks, and levels 3 and 5
+were not tested. This is evidence, not proof; key generation and public-key expansion are variable-time, and the Python reference is not constant-time.
 \begin{table}[tbp]\centering\small\input{tab_speed}
 \caption{Timings in ms on one machine (Intel i3-1215U in a Linux VM, single-threaded; ours with AVX2 and AVX-VNNI, $\xi=0$). Encapsulation unless stated;
 decapsulation is within 2\% of encapsulation. GACD: ``pk cached'' with the expanded public key in memory; ``from wire pk'' including its expansion from the
@@ -863,12 +885,6 @@ seed and corrections (SHAKE, or the AES-128-CTR option); keygen averaged over 20
 \caption{One ephemeral key exchange in ms (same machine and settings as Table~\ref{tab:speed}): key generation, encapsulation from the wire-format public key
 (including its expansion) and decapsulation (the decapsulator keeps the expanded key from key generation). GACD key generation is averaged over 20 keys,
 with $\chi_i$ from SHAKE or AES-128-CTR. FrodoKEM: its own benchmark's means for the three operations.}\label{tab:ephem}\end{table}
-The C encapsulation and decapsulation are written to run in time independent of secrets and of the decrypted message: fixed-length coefficient streams
-unpacked without branches or rejection, fixed-width arithmetic with GMP's \texttt{mpn\_sec} functions for the reductions modulo $x_{i_0}$ and $p$, and a
-constant-time comparison and selection in the FO step. Fixed-versus-random dudect tests~\cite{RBV17} at level 1 found no leakage evidence for decapsulation
-(which includes the re-encryption; $\dudDecMeas$ measurements, $\max|t|=\dudDecT$) or for the coefficient sampler ($\dudSampMeas$, $\dudSampT$; measured on the previous version, whose sampler is unchanged), while a deliberately
-leaky variant (early-exit comparison) reached $|t|=\dudLeakT$ within $\dudLeakMeas$ measurements. The measurements used \texttt{rdtsc} in a virtual machine, which is noisier than bare metal and less sensitive to small leaks, and levels 3 and 5
-were not tested. This is evidence, not proof; key generation and public-key expansion are variable-time, and the Python reference is not constant-time.
 
 \paragraph{Toy lattice validations} (fpylll, progressive BKZ $\le50$). Knapsack lattice ($k=40/60/80$): breakable from $\gamma\approx\knapObsA/\knapObsB/\knapObsC$
 observed vs $\knapPredA/\knapPredB/\knapPredC$ predicted. SDA ($d=60$, $g=6$--$14$): at the boundary the model is slightly attacker-favourable,
@@ -877,10 +893,11 @@ $\gamma/\eta\approx200$ needs dimension $\ge400$ with $3{,}200$--$4{,}000$-bit e
 
 \paragraph{Challenges.} We generated search-GACD instances at estimated 64/80/96/112/128-bit security (core-SVP with $\beta=\lceil\text{bits}/0.292\rceil$,
 $\rho=\text{bits}$, $g=20$, $\gamma=\gamma_{\min}(g,\beta)$, $3\lceil\gamma/g\rceil$ samples; $\gamma/\eta\approx\chRatioLo$--$\chRatioHi$). Because the
-``new regime'' caveat concerns the spec's own shape, one further challenge is literally a level-1 public key of the balanced $\xi=0$ set
+``new regime'' caveat concerns the spec's own shape, one further challenge is an actual level-1 public key of the balanced $\xi=0$ set
 ($g=\gHeurOne$, $\gamma/\eta\approx\ratioSpecOne$, $\pkHeurOne$\,KB): recover $p$ from the pk. Seeds are secret and committed to by SHA3-256 hashes; the
 instances, generation and verification scripts are at \url{https://github.com/nickhg/acd-kem}.
 
+\FloatBarrier
 \section{Conclusion and open problems}\label{sec:concl}
 We asked whether the approximate common divisor problem can hedge against a structural break of LWE, and at what price. The answer has three parts.
 First, ACD offers no refuge from lattice reduction: its best attack costs what the primal attack on LWE costs per unit of lattice volume
@@ -915,6 +932,9 @@ level-1 challenge of Section~\ref{sec:impl} is a public key of the scheme itself
 \item Cryptanalysis specific to tiny gaps with $\gamma/\eta$ in the hundreds (the level-1 public-key challenge of Section~\ref{sec:impl} is a concrete target), including distinguishers for the decisional problem that beat the search attacks; a quantum treatment of the CNT noise search; a combinatorial
   algorithm that exploits the planted window of Remark~\ref{rem:ss}.
 \item Is any quantum reduction from AGCD to a hidden-subgroup-type problem known?
+\item \emph{Reducibility and quantum algorithms.} The recent quantum algorithms for module lattices~\cite{Anth26} motivate asking which structural
+  properties of LWE (those that enable its worst-case reductions, or others) they exploit; small-noise GACD, which shares LWE's lattice attacks but not its
+  reductions, may be a useful setting for separating the two.
 \end{enumerate}
 
 \section*{Data and code availability}\sloppy
