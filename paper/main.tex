@@ -65,7 +65,7 @@ from~\cite{Reg03,Reg10,CS15,BLPRS13}). For integer divisors two obstructions app
 multiple blocks the converse (with an exact multiple and Gaussian noise, partial ACD does reduce to LWE; Remark~\ref{rem:pacd}). So small-noise GACD is
 not known to reduce to LWE in either direction. The hedge does not extend to lattice reduction itself. The SDA attack on GACD and the primal attack on
 LWE have the same closed form under the 2016 estimate, with $\gamma-\rho$ in the role of $n\log_2q$ (Proposition~\ref{prop:sda}), so generic progress in
-BKZ or sieving would hit both. GACD also lacks LWE's worst-case grounding. As for the cost, against FrodoKEM one-dimensional packaging (the public-key and ciphertext bandwidth of a concrete construction at a given
+BKZ or sieving would hit both. As for the cost, against FrodoKEM one-dimensional packaging (the public-key and ciphertext bandwidth of a concrete construction at a given
 security level, under our cost model) costs about
 $\ratUncOne\times$; from there, integrality costs $\ratIntFacOne\times$ (our scheme), or alternatively LWE coverage of the rational scheme costs
 $\ratCovFacOne\times$ (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}). Our integer KEM costs ten to twenty-two times FrodoKEM (Section~\ref{sec:params}).
@@ -74,7 +74,7 @@ $\ratCovFacOne\times$ (Table~\ref{tab:decomp}, Figure~\ref{fig:frontier}). Our i
 structured codes (Classic McEliece, HQC). Assumption diversity is a standing reason to look further: crypto agility needs independent assumptions to move
 to, priced in advance. Recent results sharpen this. In November 2026 a quasi-polynomial-time quantum algorithm was published for search Module-LWE and
 related problems on module lattices of polylogarithmic rank over power-of-two cyclotomic rings, the setting of ML-KEM and ML-DSA~\cite{Anth26}; it is
-galactic, does not treat plain LWE, and covers search Module-LWE with noise ratio $\sigma/q$ below about $n^{-1/2}$~\cite[Overview, Limitations]{Anth26}, as
+galactic, does not treat plain LWE, and covers search Module-LWE only below a noise-ratio threshold that excludes every $\sigma/q\ge n^{-1/2}$~\cite[Overview, Limitations]{Anth26}, as
 well as NTRU lattices with a key of norm below $\sqrt q$~\cite[Cor.~13.8]{Anth26}. Independently, Gao, Han and Hu give provable \emph{classical}
 subexponential algorithms for growing parameter families associated with all seven NIST third-round lattice candidates~\cite{GHH26}: time
 $2^{(1/2+o(1))n/\ln\ln n}$ for the Kyber/ML-KEM, FrodoKEM, SABER, NTRU LPRime and Dilithium/ML-DSA families with polynomial moduli and polylogarithmic
@@ -92,7 +92,7 @@ roughly halved the BKZ block size needed~\cite{HAWK26,AnthHAWK26}. They sort int
   (ten to twenty-two times FrodoKEM), which the present hypotheses of~\cite{Anth26,GHH26} do not cover (Section~\ref{sec:redteam}).
 \end{itemize}
 
-\paragraph{Assumption diversity.} GACD's hardness has a different shape from LWE's. Its secret is a single hidden integer whose only public multiples
+\paragraph{What the hedge is.} GACD's hardness has a different shape from LWE's. Its secret is a single hidden integer whose only public multiples
 are noisy, not a linear relation over many secret coordinates modulo a public modulus, and at our parameters no reduction connects the two problems in
 either direction. Precisely: no known reduction from LWE (or any standard lattice problem) reaches small-noise AGCD at useful parameters
 (Section~\ref{sec:lwered}); the converse reductions of~\cite[App.~B]{CS15}, composed with~\cite[Thm.~4.1]{BLPRS13}, reach LWE only when
@@ -794,13 +794,13 @@ attack~\cite{HG01} and to factoring (classically by ECM at our sizes, an $\eta\a
 and there is nothing to factor. Against the attacks considered here, rational ACD is no easier than GACD; it is only provably no harder than LWE
 (Figure~\ref{fig:redmap}). The rational rows labelled ``proved-length $\xi$'' use the integer scheme's proved compression length; we do not redo the
 compression proof, the FO analysis or the injectivity lemma for the rational scheme.
-\begin{table}[tbp]\centering\small\resizebox{\textwidth}{!}{\input{tab_decomp}}
+\begin{table}[!b]\centering\small\resizebox{\textwidth}{!}{\input{tab_decomp}}
 \caption{pk+ct relative to FrodoKEM, decomposed: the rational scheme without a reduction (one-dimensional packaging), times the integer noise floor
 and $Qr_0$ term (giving our scheme), or times the reduction losses (giving the LWE-covered rational scheme).}\label{tab:decomp}\end{table}
 
 \FloatBarrier
 \section{Why FrodoKEM packages LWE more cheaply}\label{sec:why}
-The comparable attack costs of Section~\ref{sec:hard} do not translate into comparable KEM sizes. We call the difference \emph{packaging}: the bandwidth
+The comparable attack costs of Section~\ref{sec:hard} do not translate into comparable KEM sizes. We call this cost \emph{packaging}: the bandwidth
 (public key plus ciphertext) needed to turn a hardness assumption into a working KEM at a given estimated security level. Three factors account for
 FrodoKEM's advantage at level~1:
 \begin{enumerate}
@@ -847,7 +847,7 @@ independent; the next column uses signed differences, the cheapest amplification
 Information shortfall: $(t_{\mathrm{needed}}-m)\,g$ bits. Noise loss as in Table~\ref{tab:rational} (explicit constants); the reduction's advantage
 loss changes no parameter of the mapped instance.}\label{tab:frodomap}\end{table}
 \begin{table}[tbp]\centering\small\input{tab_entropy}\caption{Entropy accounting at level 1 (FrodoKEM's $\chi$ approximated by a discrete Gaussian). ``Secret'' is the entropy of private randomness: key material for pk rows, encryption coins for ct rows. $^\ddagger$The coefficient vectors carry more entropy than the ciphertext; the entry is capped at the wire size.}\label{tab:entropy}\end{table}
-\paragraph{Entropy and representation cost.} The failed attack shows the mapped instance is no easier; the entropy accounting shows where the bandwidth
+\paragraph{Entropy and representation cost.} The mapped instance resists the SDA attack above; the entropy accounting shows where the extra bandwidth
 goes. Table~\ref{tab:entropy}: the reduction preserves secret entropy exactly (it is injective on $(s,e)$ given the attacker's coins) and inflates the
 representation about $\mapInflateOne\times$. Native GACD (option P) carries \emph{more} secret entropy than FrodoKEM (about $\entPkRatioOne\times$ in the pk); the excess is the
 noise floor. The P ciphertext is pseudorandom given the pk (by the leftover hash lemma once the samples are uniform), so all of its wire bits are secret.
@@ -935,14 +935,16 @@ level-1 challenge of Section~\ref{sec:impl} is a public key of the scheme itself
 \item Cryptanalysis specific to tiny gaps with $\gamma/\eta$ in the hundreds (the level-1 public-key challenge of Section~\ref{sec:impl} is a concrete target), including distinguishers for the decisional problem that beat the search attacks; a quantum treatment of the CNT noise search; a combinatorial
   algorithm that exploits the planted window of Remark~\ref{rem:ss}.
 \item Is any quantum reduction from AGCD to a hidden-subgroup-type problem known?
-\item \emph{Reducibility and quantum algorithms.} The recent quantum algorithms for module lattices~\cite{Anth26} motivate asking which structural
-  properties of LWE (those that enable its worst-case reductions, or others) they exploit; small-noise GACD, which shares LWE's lattice attacks but not its
-  reductions, may be a useful setting for separating the two.
+\item \emph{Reducibility and quantum algorithms.} The recent quantum algorithms for module lattices~\cite{Anth26} raise a broader question: do the
+  properties that give LWE its worst-case reductions (a distribution-preserving group action on secrets, and noise near the smoothing parameter) also give
+  quantum algorithms a handle? Small-noise GACD shares LWE's lattice attacks but has neither property, so it is a natural setting in which to separate
+  the structure that enables reductions from the structure that quantum algorithms exploit.
 \end{enumerate}
 
 \section*{Data and code availability}\sloppy
-Code, parameter scripts, test vectors and challenge instances are at \url{https://github.com/nickhg/acd-kem}, archived with the
-challenge files and their seed commitments at Zenodo, \href{https://doi.org/10.5281/zenodo.24787602}{doi:10.5281/zenodo.24787602} (v0.3.1): cost model
+Code, parameter scripts, test vectors and challenge instances are at \url{https://github.com/nickhg/acd-kem}, archived at Zenodo,
+\href{https://doi.org/10.5281/zenodo.24787602}{doi:10.5281/zenodo.24787602} (v0.3.1), whose \texttt{challenges/MANIFEST.sha3} fixes the SHA3-256 of every
+challenge file (the files themselves, with their seed commitments, are the GitHub release asset): cost model
 (\texttt{acd\_model.py}), parameter searches (\texttt{designs.py}, \texttt{p\_opt.py}, \texttt{pure\_acd\_params.py}, \texttt{ct\_opt.py},
 \texttt{lwe\_coverage.py}), the rational-divisor calibration (\texttt{rational\_coverage\_v3.py}, \texttt{rational\_converse\_target.py},
 \texttt{make\_rational\_numbers.py}), the reduction experiment (\texttt{frodo\_via\_acd.py}, \texttt{entropy.py}), toys (\texttt{toy*.py}), the KEM
