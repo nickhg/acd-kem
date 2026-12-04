@@ -1,6 +1,6 @@
 # acd-kem: approximate common divisors, LWE, and a KEM
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24787602.svg)](https://doi.org/10.5281/zenodo.24787602)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24787601.svg)](https://doi.org/10.5281/zenodo.24787601)
 
 Code, parameter scripts, test vectors and challenge instances for
 
@@ -53,7 +53,7 @@ For the dudect and FrodoKEM measurements, clone `https://github.com/oreparaz/dud
 ## Challenges
 
 The instances are attached to the GitHub release as `acd_challenges_v0.tar.gz`. The repository snapshot archived at Zenodo
-([doi:10.5281/zenodo.24787602](https://doi.org/10.5281/zenodo.24787602), v0.3.1) includes `challenges/MANIFEST.sha3`, which fixes the
+([doi:10.5281/zenodo.24787601](https://doi.org/10.5281/zenodo.24787601); v0.3.1 at the time of writing) includes `challenges/MANIFEST.sha3`, which fixes the
 SHA3-256 of every file in that archive (≈ 100 MB unpacked). There are search-GACD instances at estimated 64/80/96/112/128-bit security, and one
 instance that is an actual level-1
 public key of the paper's ξ = 0 parameter set: recover p from it. Each file's header gives the parameters, a SHA3-256 commitment to the secret seed,

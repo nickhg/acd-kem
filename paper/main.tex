@@ -943,8 +943,9 @@ level-1 challenge of Section~\ref{sec:impl} is a public key of the scheme itself
 
 \section*{Data and code availability}\sloppy
 Code, parameter scripts, test vectors and challenge instances are at \url{https://github.com/nickhg/acd-kem}, archived at Zenodo,
-\href{https://doi.org/10.5281/zenodo.24787602}{doi:10.5281/zenodo.24787602} (v0.3.1), whose \texttt{challenges/MANIFEST.sha3} fixes the SHA3-256 of every
-challenge file (the files themselves, with their seed commitments, are the GitHub release asset): cost model
+\href{https://doi.org/10.5281/zenodo.24787601}{doi:10.5281/zenodo.24787601} (all versions). The archived snapshot (v0.3.1 at the time of writing) includes
+\texttt{challenges/MANIFEST.sha3}, which fixes the SHA3-256 of every challenge file; the files themselves, with their seed commitments, are the GitHub
+release asset. The repository contains the cost model
 (\texttt{acd\_model.py}), parameter searches (\texttt{designs.py}, \texttt{p\_opt.py}, \texttt{pure\_acd\_params.py}, \texttt{ct\_opt.py},
 \texttt{lwe\_coverage.py}), the rational-divisor calibration (\texttt{rational\_coverage\_v3.py}, \texttt{rational\_converse\_target.py},
 \texttt{make\_rational\_numbers.py}), the reduction experiment (\texttt{frodo\_via\_acd.py}, \texttt{entropy.py}), toys (\texttt{toy*.py}), the KEM
