@@ -658,7 +658,10 @@ so coverage is meaningful only if that LWE is hard. For the cheapest decisional-
 $\pkPcsOne$\,MB) the source has $n\log_2 q=\nlqPcs$ and breaks at $\beta=\bsrcPcsNone$ / $\bsrcPcsNoise$ (no losses / with the
 reduction's noise losses, $\lossPcs$ bits; Section~\ref{sec:rational}), against $\beta^*=\betaStarOne$, or $\betaAdvPcs$ once its advantage loss
 ($\advPcs$ bits) is charged: covered only if every reduction loss is ignored. Table~\ref{tab:coverage} sizes the design whose source LWE is at
-FrodoKEM strength.
+FrodoKEM strength. Gärtner~\cite{Gar23} does the analogous accounting for Regev's worst-case-to-average-case reduction to LWE: a cryptosystem whose
+concrete security actually follows from that reduction needs LWE dimension $n\approx35{,}800$ for 128-bit OW-CPA security ($n\approx29{,}900$ with a
+variant of LWE that admits a more efficient reduction), against roughly $1{,}000$ in typical schemes. We do the same accounting for the reductions
+between LWE and ACD, with a similar outcome.
 \begin{table}[tbp]\centering\small\input{tab_coverage}
 \caption{Option P (binary $e$, LHL, $\xi=\lambda$) with a source LWE at $\beta\ge\beta^*$ after the stated reduction losses (noise: BLPRS
 Cor.~3.4 and CS15 Lemmas 1--2 with explicit constants; advantage: Lemma~2's non-tightness charged as extra core-SVP cost), as in Table~\ref{tab:rational}.}\label{tab:coverage}\end{table}
@@ -987,6 +990,7 @@ text were checked by the author, who takes full responsibility for the content.
 \bibitem[EH22]{EH22} L.~Eldar, S.~Hallgren. An efficient quantum algorithm for lattice problems achieving subexponential approximation factor. arXiv:2201.13450, 2022.
 \bibitem[GGM16]{GGM16} S.~D.~Galbraith, S.~W.~Gebregiyorgis, S.~Murphy. Algorithms for the approximate common divisor problem. ANTS XII, 2016 (ePrint 2016/215).
 \bibitem[GHH26]{GHH26} Y.~Gao, X.~Han, H.~Hu. Provable subexponential algorithms for NIST third-round lattice families. IACR ePrint 2026/2386.
+\bibitem[G\"ar23]{Gar23} J.~G\"artner. Concrete security from worst-case to average-case lattice reductions. AFRICACRYPT 2023; IACR ePrint 2023/947.
 \bibitem[GIJS26]{GIJS26} A.~Ghoshal, Y.~Ishai, A.~Jain, N.~Sun. Quasipolynomial cryptanalysis of the McEliece cryptosystem (or: PIR meets McEliece). IACR ePrint 2026/1630.
 \bibitem[Gu12]{Gu12} C.~Gu. Attack on fully homomorphic encryption over the integers. arXiv:1202.3321, 2012.
 \bibitem[HM18]{HM18} A.~Helm, A.~May. Subset sum quantumly in $1.17^n$. TQC 2018, LIPIcs 111.
